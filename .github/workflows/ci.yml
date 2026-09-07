@@ -10,7 +10,11 @@ permissions:
 
 jobs:
   quality:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
       - name: Check out repository
@@ -19,17 +23,17 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python }}
           cache: pip
 
       - name: Install quality tools
-        run: python -m pip install --upgrade "pytest>=8.2,<9" "ruff>=0.6,<1"
+        run: python -m pip install -e ".[dev]" -c constraints.txt
 
       - name: Compile Python sources
-        run: python -m compileall -q scanner scripts tests
+        run: python -m compileall -q src scanner scripts tests
 
       - name: Lint
-        run: ruff check scanner scripts tests
+        run: ruff check src scanner scripts tests
 
       - name: Test
         run: pytest -q
@@ -47,3 +51,6 @@ jobs:
         run: |
           python scripts/summarize_recommendations.py
           git diff --exit-code -- research/recommendation-book.md
+
+      - name: CLI smoke test
+        run: tj --help

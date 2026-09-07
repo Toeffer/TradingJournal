@@ -335,8 +335,10 @@ def archive_snapshot(content: bytes, *, now: datetime | None = None) -> Path:
         dated = ARCHIVE_DIR / f"research_snapshot-{now:%Y-%m-%d}-{now:%H%M}.csv"
         if dated.exists() and dated.read_bytes() == content:
             return dated
-    atomic_write(dated, content)
-    return dated
+    if dated.exists():
+        dated = ARCHIVE_DIR / f"research_snapshot-{now:%Y-%m-%d}-{hashlib.sha256(content).hexdigest()}.csv"
+    from trading_journal.storage import immutable
+    return immutable(dated, content)
 
 
 def main() -> int:

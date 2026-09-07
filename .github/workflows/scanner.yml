@@ -145,7 +145,7 @@ jobs:
         run: python scripts/validate_data.py
 
       - name: Commit scanner output
-        if: always() && steps.timing.outputs.should_run != 'false'
+        if: success() && steps.timing.outputs.should_run != 'false' && steps.scanner.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -163,3 +163,10 @@ jobs:
       - name: Mark failed market-data run
         if: steps.scanner.outcome == 'failure'
         run: exit 1
+
+      - name: Upload failure diagnostics
+        if: failure() || steps.scanner.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: scanner-diagnostics-${{ github.run_id }}
+          path: research/scans/
