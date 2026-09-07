@@ -24,7 +24,9 @@ def main() -> int:
     sys.path.insert(0, str(SCANNER_DIR))
     import run_scan  # noqa: PLC0415
 
-    return run_scan.main()
+    from trading_journal.storage import Store
+    with Store(SCANNER_DIR.parent):
+        return run_scan.main()
 
 
 if __name__ == "__main__":
