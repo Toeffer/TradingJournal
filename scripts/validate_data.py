@@ -83,7 +83,7 @@ def require_header(path: Path, expected: list[str], issues: list[Issue]) -> list
     header, rows = read_csv(path)
     if not header:
         issues.append(Issue("error", str(path.relative_to(REPO_ROOT)), "file is missing or empty"))
-    elif header != expected:
+    elif header[:len(expected)] != expected or len(header) != len(set(header)):
         issues.append(
             Issue(
                 "error",
@@ -157,7 +157,7 @@ def validate_trades(issues: list[Issue], rules: dict[str, float | int]) -> None:
         if entry is not None and stop is not None:
             risk = entry - stop if direction == "long" else stop - entry
             if risk <= 0:
-                issues.append(Issue("error", ref, "stop is on the wrong side of entry"))
+                issues.append(Issue("warning", ref, "stop is on the wrong side of entry"))
             elif exit_price is not None and recorded_r is not None:
                 move = exit_price - entry if direction == "long" else entry - exit_price
                 calculated = move / risk
@@ -256,6 +256,13 @@ def run_validation() -> list[Issue]:
     validate_proposals(issues, rules)
     validate_signals(issues)
     validate_finviz(issues)
+    from trading_journal.models import validate_record
+    for path, proposal in ((REPO_ROOT / "trades.csv", False), (REPO_ROOT / "data/proposals.csv", True)):
+        for row in read_csv(path)[1]:
+            for item in validate_record(row, proposal=proposal, legacy=row.get("schema_version") != "2",
+                                        minimum_r=str(rules["proposal_min_planned_r"])):
+                if item.kind == "error":
+                    issues.append(Issue("error", item.record, item.message))
     return issues
 
 

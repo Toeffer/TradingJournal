@@ -84,6 +84,14 @@ def validate_record(row, *, proposal=False, minimum_r="1.5", legacy=False):
             raise ValueError("Closure timestamp precedes opening")
         if not proposal and row.get("status") not in {"open", "closed"}:
             raise ValueError("Invalid trade state")
+        if row.get("source") and row["source"] not in {"routine", "scanner", "scanner+routine", "own"}:
+            raise ValueError("Invalid source")
+        if row.get("followed_plan") and row["followed_plan"] not in {"yes", "no", "partial"}:
+            raise ValueError("Invalid followed_plan")
+        if row.get("event_hold_intent") and row["event_hold_intent"] not in {"yes", "no", "unknown"}:
+            raise ValueError("Invalid event-hold intent")
+        if not proposal and row.get("status") == "open" and any(row.get(f) for f in ("date_closed", "exit_price", "pnl")):
+            raise ValueError("An open trade cannot contain closure facts")
         if proposal:
             if row.get("setup_type") not in {"breakout", "pullback", "post-earnings-drift", "special-situation"}:
                 raise ValueError("Setup is not configured")
@@ -99,6 +107,8 @@ def validate_record(row, *, proposal=False, minimum_r="1.5", legacy=False):
                 Trigger(row.get("trigger_type"))
                 timestamp(row.get("created_at", ""))
                 date.fromisoformat(row.get("trigger_expiry", ""))
+                if row["trigger_expiry"] < row["created_at"][:10]:
+                    raise ValueError("Trigger expiry precedes creation")
                 boundary = number(row.get("entry_boundary"), positive=True)
                 entry = number(row["entry_price"])
                 if (row["direction"] == "long" and boundary < entry) or (row["direction"] == "short" and boundary > entry):
