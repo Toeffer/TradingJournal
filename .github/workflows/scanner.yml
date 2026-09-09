@@ -110,7 +110,7 @@ jobs:
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: |
           set +e
-          OUTPUT=$(python scanner/run_scan_safe.py 2>&1)
+          OUTPUT=$(python scanner/run_scan_safe.py --legacy 2>&1)
           STATUS=$?
           set -e
           printf '%s\n' "$OUTPUT"

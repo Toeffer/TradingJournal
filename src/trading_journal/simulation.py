@@ -1,7 +1,7 @@
 """Daily OHLC execution model. It returns evidence and never mutates trades."""
 from datetime import date
 
-from .market import calendar, eligible_session
+from .market import calendar, eligible_session, normalized_price
 from .models import Trigger, number, r_multiple
 from .storage import digest, encode
 
@@ -16,6 +16,12 @@ def simulate(proposal, history, version="daily-v2"):
         return dict(result, status="unsimulatable", reason="non_mechanical_trigger")
     if history.get("adjustment") != "split" or not history.get("adjustment_evidence"):
         return dict(result, status="unavailable", reason="uncertain_split_basis")
+    if not proposal.get("quote_unit") or not history.get("quote_unit"):
+        return dict(result, status="unavailable", reason="unknown_quote_unit")
+    units = ["GBP" if unit == "GBp" else unit for unit in (proposal["quote_unit"], history["quote_unit"])]
+    if units[0] != units[1]:
+        return dict(result, status="unavailable", reason="incompatible_quote_currencies")
+    result["price_unit"] = units[0]
     cal = calendar(proposal["calendar"])
     created = proposal.get("created_at") or proposal["date"]
     first = eligible_session(created, proposal["calendar"])
@@ -27,7 +33,7 @@ def simulate(proposal, history, version="daily-v2"):
     if not history.get("proposal_factor"):
         return dict(result, status="unavailable", reason="missing_proposal_split_factor")
     factor = number(history["proposal_factor"], positive=True)
-    entry, stop, target, boundary = [number(proposal[k], positive=True) * factor
+    entry, stop, target, boundary = [normalized_price(proposal[k], proposal["quote_unit"]) * factor
                                     for k in ("entry_price", "stop_price", "target_price", "entry_boundary")]
     bars = {b["session"]: b for b in history["bars"] if b.get("completed") is True}
     if not bars:
@@ -48,7 +54,9 @@ def simulate(proposal, history, version="daily-v2"):
         if day not in bars:
             return dict(result, status="missing_data", reason="missing_exact_session", session=day)
         bar = bars[day]
-        o, h, low, c = [number(bar[k], positive=True) for k in ("open", "high", "low", "close")]
+        o, h, low, c = [normalized_price(bar[k], history["quote_unit"]) for k in ("open", "high", "low", "close")]
+        if low > min(o, c) or h < max(o, c) or low > h:
+            raise ValueError(f"Invalid completed OHLC bar for {day}")
         entered = False
         if position is None:
             fill = None

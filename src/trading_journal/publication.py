@@ -85,13 +85,14 @@ def publish(repository, branch, bundle_path):
     bundle = json.loads(Path(bundle_path).read_text(encoding="utf-8"))
     if bundle.get("publish") is False:
         return
-    for attempt in range(3):
+    for attempt in range(4):
         with tempfile.TemporaryDirectory(prefix="tj-publish-") as directory:
             subprocess.run(["git", "-c", "core.autocrlf=false", "clone", "--depth", "1", "--branch", branch, repository, directory], check=True)
             merge(directory, bundle)
             from .outcomes import update
             with Store(directory) as store:
                 observations = store.read_json("data/observations.json", [])
+                proposals = store.read_csv("data/proposals.csv")[1]
                 histories = {}
                 for path in store.path("data/provider_inputs").glob("*.json"):
                     raw = store.read_json(str(path.relative_to(store.root)))
@@ -103,6 +104,20 @@ def publish(repository, branch, bundle_path):
             items = [{"observation": observation, "history": histories[observation["instrument_id"]], "horizon": horizon}
                      for observation in observations if observation["instrument_id"] in histories
                      for horizon in (1, 3, 5, 10, 21)]
+            from .market import calendar
+            for proposal in proposals:
+                if proposal.get("instrument_id") not in histories or not proposal.get("calendar"):
+                    continue
+                history = dict(histories[proposal["instrument_id"]])
+                created = proposal.get("created_at") or proposal["date"]
+                cal = calendar(proposal["calendar"])
+                day = timestamp(created).astimezone(cal.tz).date().isoformat() if len(created) > 10 else created
+                anchor = cal.date_to_session(day, direction="previous").date().isoformat()
+                bar = next((b for b in history["bars"] if b["session"] == anchor), {})
+                if bar.get("raw_close"):
+                    history["proposal_factor"] = str(number(bar["close"], positive=True) / number(bar["raw_close"], positive=True))
+                    history["proposal_factor_session"] = anchor
+                items.append({"proposal": proposal, "history": history})
             if items:
                 update(directory, {"items": items}, key="publication-outcomes:" + bundle["run_id"])
             from .scanner import snapshot

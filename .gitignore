@@ -58,3 +58,4 @@ screenshots/private/
 .pytest-local/
 .pytest-verified/
 .pytest-publish/
+.pytest-edges/

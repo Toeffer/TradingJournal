@@ -5,7 +5,7 @@ import subprocess
 
 from trading_journal.publication import publish
 from trading_journal.storage import encode
-from test_publication import bundle
+from test_collectors import acquired_bundles
 
 
 def test_publisher_retries_from_human_commit_and_preserves_both_markets(tmp_path, monkeypatch):
@@ -21,8 +21,7 @@ def test_publisher_retries_from_human_commit_and_preserves_both_markets(tmp_path
     git("-c", "core.autocrlf=false", "clone", remote, seed)
     git("switch", "-c", "fixture", cwd=seed)
     git("push", "origin", "fixture", cwd=seed)
-    us = bundle("fixture-us", "2026-01-02T15:00:00Z")
-    eu = bundle("fixture-eu", "2026-01-02T16:00:00Z", "EU")
+    us, eu = acquired_bundles(monkeypatch, source)
     us_path, eu_path = tmp_path / "us.json", tmp_path / "eu.json"
     us_path.write_bytes(encode(us))
     eu_path.write_bytes(encode(eu))
@@ -45,6 +44,6 @@ def test_publisher_retries_from_human_commit_and_preserves_both_markets(tmp_path
     publish(str(remote), "fixture", eu_path)
     assert git("rev-parse", "refs/heads/fixture", cwd=remote).stdout.strip() == before
     records = json.loads(git("show", "fixture:data/observations.json", cwd=remote).stdout)
-    assert {r["observation_id"] for r in records} >= {"fixture-us", "fixture-eu"}
+    assert {r["run_id"] for r in records} >= {"fixture-us", "fixture-eu"}
     assert "Human change" in git("show", "fixture:human-fixture.txt", cwd=remote).stdout
     assert injected

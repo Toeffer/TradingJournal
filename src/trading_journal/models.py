@@ -40,6 +40,14 @@ def identifier(value):
     return value
 
 
+def filename_id(value):
+    identifier(value)
+    reserved = {"CON", "PRN", "AUX", "NUL"} | {f"{prefix}{i}" for prefix in ("COM", "LPT") for i in range(1,10)}
+    if ":" in value or value.split(".")[0].upper() in reserved or value.endswith("."):
+        raise ValueError("Run identifier is not a portable filename")
+    return value
+
+
 def timestamp(value):
     result = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if result.tzinfo is None:
@@ -93,6 +101,8 @@ def validate_record(row, *, proposal=False, minimum_r="1.5", legacy=False):
         if not proposal and row.get("status") == "open" and any(row.get(f) for f in ("date_closed", "exit_price", "pnl")):
             raise ValueError("An open trade cannot contain closure facts")
         if proposal:
+            if row.get("status") not in {"pending", "triggered", "stopped", "target", "timeout", "catalyst_exit", "expired", "cancelled"}:
+                raise ValueError("Invalid proposal state")
             if row.get("setup_type") not in {"breakout", "pullback", "post-earnings-drift", "special-situation"}:
                 raise ValueError("Setup is not configured")
             planned = r_multiple(row["direction"], row["entry_price"], row.get("stop_price"), row.get("target_price"))
@@ -104,6 +114,9 @@ def validate_record(row, *, proposal=False, minimum_r="1.5", legacy=False):
             if not row.get("thesis"):
                 raise ValueError("Proposal requires a thesis")
             if not legacy:
+                identifier(row.get("instrument_id"))
+                if row.get("calendar") not in {"XNYS", "XETR", "XLON"} or row.get("quote_unit") not in {"USD", "EUR", "GBP", "GBp"}:
+                    raise ValueError("Proposal requires a supported calendar and explicit quote unit")
                 Trigger(row.get("trigger_type"))
                 timestamp(row.get("created_at", ""))
                 date.fromisoformat(row.get("trigger_expiry", ""))
@@ -114,12 +127,17 @@ def validate_record(row, *, proposal=False, minimum_r="1.5", legacy=False):
                 if (row["direction"] == "long" and boundary < entry) or (row["direction"] == "short" and boundary > entry):
                     raise ValueError("Entry boundary excludes trigger price")
         else:
-            for field in ("date_opened", "stop_price", "setup_type", "opened_at", "event_hold_intent"):
-                if not row.get(field):
+            required_facts = ["date_opened", "stop_price", "setup_type", "opened_at", "event_hold_intent"]
+            if row.get("status") == "closed":
+                required_facts += ["date_closed", "closed_at", "exit_price", "pnl", "followed_plan", "lesson"]
+            for field in required_facts:
+                if row.get(field) in {None, "", "unknown"}:
                     issues.append(Issue("missing_fact", key, f"Unknown {field}"))
             if row.get("stop_price"):
                 try:
                     r_multiple(row["direction"], row["entry_price"], row["stop_price"], row["entry_price"])
+                    if row.get("target_price") and r_multiple(row["direction"], row["entry_price"], row["stop_price"], row["target_price"]) < number(minimum_r):
+                        issues.append(Issue("risk", key, "Planned R is below configured minimum"))
                 except ValueError as exc:
                     issues.append(Issue("risk", key, str(exc)))
     except (ValueError, TypeError) as exc:

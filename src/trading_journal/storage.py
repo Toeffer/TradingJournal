@@ -11,8 +11,14 @@ import json
 import os
 from pathlib import Path
 import tempfile
+from functools import lru_cache
 
 from filelock import FileLock
+
+
+@lru_cache(maxsize=128)
+def writer_lock(path):
+    return FileLock(path, timeout=60)
 
 
 def encode(value):
@@ -78,7 +84,7 @@ class Store(AbstractContextManager):
         self.root = Path(root).resolve()
         self.control = self.root / ".tj"
         self.control.mkdir(parents=True, exist_ok=True)
-        self.lock = FileLock(str(self.control / "writer.lock"), timeout=60)
+        self.lock = writer_lock(str(self.control / "writer.lock"))
 
     def path(self, name):
         path = (self.root / name).resolve()

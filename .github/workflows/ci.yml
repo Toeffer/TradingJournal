@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'codex/journal-fixture/**']
 
 permissions:
   contents: read
@@ -54,3 +54,49 @@ jobs:
 
       - name: CLI smoke test
         run: tj --help
+
+  fixture-acquire:
+    needs: quality
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/codex/journal-fixture/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        market: [US, EU]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e . -c constraints.txt
+      - name: Acquire against existing provider access
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          MARKET: ${{ matrix.market }}
+          RUN_ID: fixture-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.market }}
+        run: python -m trading_journal.collector --market "$MARKET" --run-id "$RUN_ID" --output bundle.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixture-${{ matrix.market }}
+          path: bundle.json
+
+  fixture-publish-us:
+    needs: fixture-acquire
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/codex/journal-fixture/') && !cancelled()
+    permissions:
+      contents: write
+    uses: ./.github/workflows/publish-v2.yml
+    with:
+      artifact: fixture-US
+
+  fixture-publish-eu:
+    needs: fixture-acquire
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/codex/journal-fixture/') && !cancelled()
+    permissions:
+      contents: write
+    uses: ./.github/workflows/publish-v2.yml
+    with:
+      artifact: fixture-EU

@@ -112,7 +112,7 @@ jobs:
           TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
         run: |
           set +e
-          OUTPUT=$(python scanner/run_scan_eu.py 2>&1)
+          OUTPUT=$(python scanner/run_scan_eu.py --legacy 2>&1)
           STATUS=$?
           set -e
           printf '%s\n' "$OUTPUT"

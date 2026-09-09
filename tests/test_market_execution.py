@@ -26,13 +26,14 @@ def test_split_return_requires_final_fresh_inputs():
 
 def proposal(direction="long", **overrides):
     return dict(dict(proposal_id="p1", calendar="XNYS", date="2026-01-02", direction=direction,
+                     quote_unit="USD", instrument_id="fixture:ABC",
                      entry_price="10", stop_price="8" if direction == "long" else "12",
                      target_price="15" if direction == "long" else "5", entry_boundary="11" if direction == "long" else "9",
                      trigger_type="stop", trigger_expiry="2026-01-12", max_holding_days="3"), **overrides)
 
 
 def history(bars):
-    return dict(provider="fixture", adjustment="split", adjustment_evidence="fixture", proposal_factor="1",
+    return dict(provider="fixture", quote_unit="USD", adjustment="split", adjustment_evidence="fixture", proposal_factor="1",
                 bars=[dict(session=d, open=o, high=h, low=lo, close=c, completed=True) for d,o,h,lo,c in bars])
 
 

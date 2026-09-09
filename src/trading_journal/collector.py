@@ -90,13 +90,18 @@ def collect(root, market, run_id, *, scheduled=False, tickers=None):
                                             completed + [snapshot.get("dailyBar", {})], {}, config)
             else:
                 eu.session_elapsed_fraction_eu = fraction
+                if instrument.quote_unit == "GBp":
+                    bars = [{**bar, **{k: bar[k]/100 for k in ("o", "h", "l", "c")}} for bar in bars]
                 current = next((b for b in bars if b["t"] == session), {})
-                quote_row = {"price": float(quote["price"]), "volume": current.get("v", 0),
+                quote_row = {"price": float(normalized_price(quote["price"], instrument.quote_unit)), "volume": current.get("v", 0),
                              "open": current.get("o"), "dayHigh": current.get("h"), "dayLow": current.get("l")}
                 scored = eu.score_eu_candidate(ticker, observed.isoformat(), observed, quote_row, bars, config, "yahoo")
             if scored is None:
                 continue
             row = scored.to_csv_row()
+            row["scoring_price"] = row["price"]
+            row["scoring_currency"] = instrument.currency
+            row["price"] = quote["price"]
             row.update(schema_version=2, observation_id=digest(encode([run_id, instrument.instrument_id, observed.isoformat()])),
                        run_id=run_id, instrument_id=instrument.instrument_id, calendar=instrument.calendar,
                        session=session, observed_at=observed.isoformat(), fetched_at=quote["fetched_at"],

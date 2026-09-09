@@ -7,3 +7,7 @@
 *.toml text eol=lf
 # Preserve original CRLF trade ledger bytes until an explicit ledger mutation.
 /trades.csv -text
+# These original ledgers also contain CRLF; new writers explicitly emit LF.
+/data/eu_quote_history.csv -text
+/data/market_regime.csv -text
+/data/scanner_signals.csv -text

@@ -724,7 +724,7 @@ def candidate_markdown(idx: int, c: Candidate) -> list[str]:
     return lines
 
 
-def main() -> int:
+def legacy_main() -> int:
     config = load_config()
     tz = ZoneInfo(config["scanner"].get("timezone", "Europe/Berlin"))
     now = datetime.now(tz)
@@ -790,8 +790,10 @@ def main() -> int:
     return 0
 
 
+def main() -> int:
+    from trading_journal.compat import collect_main
+    return collect_main(REPO_ROOT, "US", legacy_main)
+
+
 if __name__ == "__main__":
-    from pathlib import Path as _JournalPath
-    from trading_journal.storage import Store
-    with Store(_JournalPath(__file__).resolve().parents[1]):
-        raise SystemExit(main())
+    raise SystemExit(main())

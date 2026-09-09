@@ -1,5 +1,6 @@
 """Read-only adapters retaining provider responses for reproducible calculations."""
 from datetime import datetime, timezone
+from decimal import Decimal
 import json
 import os
 from urllib.parse import urlencode, quote
@@ -13,6 +14,32 @@ def fetch_json(url, headers=None):
     request = Request(url, headers={"User-Agent": "Mozilla/5.0 TradingJournal", **(headers or {})})
     with urlopen(request, timeout=30) as response:
         return json.load(response)
+
+
+def yahoo_split_basis(bars, result, instrument, *, fetched_at, requested_end):
+    """Recover historical raw closes from explicitly returned split actions.
+
+    Yahoo's Close column is split-adjusted; Adj Close also includes distributions
+    and is deliberately unused. Missing action coverage remains uncertain.
+    """
+    events = result.get("events", {})
+    if "splits" not in events or requested_end[:10] <= fetched_at.date().isoformat():
+        return False
+    actions = []
+    for event in events["splits"].values():
+        effective = datetime.fromtimestamp(event["date"], calendar(instrument.calendar).tz).date().isoformat()
+        if effective > fetched_at.astimezone(calendar(instrument.calendar).tz).date().isoformat():
+            continue
+        ratio = number(event["numerator"], positive=True) / number(event["denominator"], positive=True)
+        actions.append((effective, ratio))
+    for bar in bars:
+        factor = Decimal(1)
+        for effective, ratio in actions:
+            if bar["session"] < effective:
+                factor /= ratio
+        bar["raw_close"] = str(number(bar["close"], positive=True) / factor)
+        bar["split_factor"] = str(factor)
+    return True
 
 
 class Alpaca:
@@ -106,9 +133,15 @@ class Yahoo:
                 continue
             bars.append({"session": session, **{k: str(arrays[k][i]) for k in ("open", "high", "low", "close", "volume")},
                          "completed": now >= finalization_at(session, instrument.calendar)})
-        # Yahoo quote OHLC has no paired unadjusted history. Keep split events,
-        # but never infer a reproducible basis merely from an absent event list.
+        adjustment_problem = None
+        try:
+            established = yahoo_split_basis(bars, result, instrument, fetched_at=now, requested_end=end)
+        except (ValueError, KeyError, TypeError) as exc:
+            established = False
+            adjustment_problem = str(exc)
         return {"provider": "yahoo", "instrument_id": instrument.instrument_id,
                 "quote_unit": result["meta"]["currency"], "fetched_at": now.isoformat(),
-                "adjustment": "uncertain", "adjustment_evidence": None,
+                "adjustment": "split" if established else "uncertain",
+                "adjustment_evidence": "yahoo_split_adjusted_close_and_explicit_split_actions" if established else None,
+                "adjustment_problem": adjustment_problem,
                 "splits": result.get("events", {}).get("splits", {}), "bars": bars, "raw": raw}

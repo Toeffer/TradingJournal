@@ -56,9 +56,12 @@ def normalized_price(value, unit):
 
 def outcome(observation, history, horizon, version="price-v2", *, now):
     """No ordinal-bar fallback: a missing target session remains missing."""
+    if isinstance(horizon, bool) or horizon not in {1, 3, 5, 10, 21}:
+        raise ValueError("Unsupported outcome horizon")
     input_hash = digest(encode({"observation": observation, "history": history, "horizon": horizon}))
     result = {"observation_id": observation["observation_id"], "horizon": horizon,
               "calculation_version": version, "input_hash": input_hash,
+              "calendar_version": exchange_calendars.__version__,
               "price_basis": "split_adjusted_price_return_ex_dividends_fees_fx",
               "provider": history.get("provider"), "return_pct": None}
     if not observation.get("calendar") or not observation.get("quote_unit"):
@@ -74,9 +77,16 @@ def outcome(observation, history, horizon, version="price-v2", *, now):
         return dict(result, eligibility="pending", reason="not_finalized")
     if timestamp(history["fetched_at"]) < cutoff:
         return dict(result, eligibility="pending", reason="requires_fresh_historical_fetch")
+    if timestamp(history["fetched_at"]) > now:
+        return dict(result, eligibility="pending", reason="fetch_after_calculation_as_of")
     bars = {b["session"]: b for b in history.get("bars", [])}
     if target not in bars or session not in bars:
         return dict(result, eligibility="missing_data", reason="missing_exact_session")
+    if bars[target].get("completed") is False:
+        return dict(result, eligibility="pending", reason="unfinished_target_bar")
+    units = ["GBP" if unit == "GBp" else unit for unit in (observation["quote_unit"], history["quote_unit"])]
+    if units[0] != units[1]:
+        return dict(result, eligibility="unavailable", reason="incompatible_quote_currencies")
     if history.get("adjustment") != "split" or not history.get("adjustment_evidence"):
         return dict(result, eligibility="unavailable", reason="uncertain_split_basis")
     anchor = bars[session]

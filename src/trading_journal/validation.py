@@ -49,5 +49,27 @@ def validate(root):
         for path in store.path("data/provider_inputs").glob("*.json"):
             if digest(path.read_bytes()) != path.stem:
                 issues.append(Issue("error", str(path), "Provider input checksum mismatch"))
+        for directory in ("data/outcome_inputs", "research/datasets"):
+            for path in store.path(directory).glob("*.json"):
+                if digest(path.read_bytes()) != path.stem:
+                    issues.append(Issue("error", str(path), "Frozen input checksum mismatch"))
+        observations = store.read_json("data/observations.json", [])
+        observation_ids = {o.get("observation_id") for o in observations}
+        if len(observation_ids) != len(observations):
+            issues.append(Issue("error", "data/observations.json", "Duplicate observation IDs"))
+        for result in store.read_json("data/outcomes.json", []):
+            if result.get("observation_id") and result["observation_id"] not in observation_ids:
+                issues.append(Issue("error", "data/outcomes.json", "Outcome refers to unknown observation"))
+            if result.get("proposal_id") and result["proposal_id"] not in ledgers["proposal_id"]:
+                issues.append(Issue("error", "data/outcomes.json", "Outcome refers to unknown proposal"))
+            if result.get("source_input_hash") and not store.path(f"data/outcome_inputs/{result['source_input_hash']}.json").exists():
+                issues.append(Issue("error", "data/outcomes.json", "Outcome reproduction input is missing"))
+        from jsonschema import Draft202012Validator, FormatChecker
+        from .research import SCHEMA
+        for path in store.path("research/manifests").glob("research-*.json"):
+            manifest = store.read_json(str(path.relative_to(store.root)))
+            issues.extend(Issue("error", str(path), error.message) for error in Draft202012Validator(SCHEMA, format_checker=FormatChecker()).iter_errors(manifest))
+            if not store.path(f"research/datasets/{manifest.get('dataset_hash')}.json").exists():
+                issues.append(Issue("error", str(path), "Research dataset is missing"))
     return {"errors": [asdict(i) for i in issues if i.kind == "error"],
             "warnings": [asdict(i) for i in issues if i.kind != "error"]}

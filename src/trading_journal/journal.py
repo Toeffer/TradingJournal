@@ -3,7 +3,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 import tomllib
 
-from .models import Issue, number, r_multiple, validate_record
+from .models import Issue, identifier, number, r_multiple, validate_record
 from .storage import Store, csv_bytes, digest, encode
 
 
@@ -30,6 +30,9 @@ def mutate(root, group, action, payload, *, key, dry_run=False):
                    if k not in {"confirmed", "unknown_fields", "unknown_reason"}}
             if not proposal and payload.get("confirmed") is not True:
                 raise ValueError("A real trade requires confirmed=true")
+            if not proposal:
+                identifier(row.get("instrument_id"))
+                identifier(row.get("exchange"))
             if not row.get(id_field):
                 year = now[:4]
                 used = [int(r[id_field].split("-")[-1]) for r in rows
@@ -62,13 +65,16 @@ def mutate(root, group, action, payload, *, key, dry_run=False):
                 if row["status"] != "open" or payload.get("confirmed") is not True:
                     raise ValueError("Closing requires an open trade and confirmed=true")
                 for field in ("exit_price", "date_closed"):
-                    if not payload.get(field):
-                        raise ValueError(f"Closure requires {field}")
-                row.update({k: str(payload[k]) for k in ("exit_price", "date_closed", "closed_at", "pnl", "followed_plan", "lesson") if k in payload})
+                    if not payload.get(field) and (field not in payload.get("unknown_fields", []) or not payload.get("unknown_reason")):
+                        raise ValueError(f"Closure requires {field} or an explicit unknown with a reason")
+                row.update({k: str(payload[k]) if payload[k] is not None else "" for k in ("exit_price", "date_closed", "closed_at", "pnl", "followed_plan", "lesson") if k in payload})
                 row["status"] = "closed"
                 for field in ("closed_at", "pnl", "followed_plan", "lesson"):
                     if not row.get(field) and (field not in payload.get("unknown_fields", []) or not payload.get("unknown_reason")):
                         raise ValueError(f"Explicitly acknowledge unknown {field} and supply unknown_reason")
+                if payload.get("unknown_fields"):
+                    row["unknown_fields"] = ";".join(sorted(set(row.get("unknown_fields", "").split(";")) | set(payload["unknown_fields"]))).strip(";")
+                    row["unknown_reason"] = (row.get("unknown_reason", "") + "; closure: " + payload["unknown_reason"]).lstrip("; ")
             elif action in {"correct", "stop"}:
                 if not payload.get("reason"):
                     raise ValueError("Corrections and stop updates require a reason")
@@ -101,9 +107,20 @@ def mutate(root, group, action, payload, *, key, dry_run=False):
         issues = validate_record(row, proposal=proposal,
                                  minimum_r=str(rules["learning_phase"]["proposal_min_planned_r"]),
                                  legacy=row.get("schema_version") != "2")
+        for field, ledger, identity in (("trade_id", "trades.csv", "trade_id"), ("recommendation_id", "data/recommendations.csv", "recommendation_id")):
+            if row.get(field) and (proposal or field != "trade_id"):
+                linked = [r for r in store.read_csv(ledger)[1] if r.get(identity) == row[field]]
+                if len(linked) != 1 or linked[0].get("ticker") != row["ticker"]:
+                    raise ValueError(f"Invalid {field} link")
         errors = [i.message for i in issues if i.kind == "error"]
         if errors:
             raise ValueError("; ".join(errors))
+        if action == "stop" and before:
+            old_stop = before.get("current_stop") or before.get("initial_stop") or before.get("stop_price")
+            if old_stop:
+                sign = 1 if row["direction"] == "long" else -1
+                if sign * (number(row["current_stop"]) - number(old_stop)) < 0:
+                    issues.append(Issue("risk", row[id_field], "Stop moved farther from the initial risk boundary"))
         if creating and not proposal:
             unknown = set(payload.get("unknown_fields", []))
             missing = [i.message.removeprefix("Unknown ") for i in issues if i.kind == "missing_fact"]
@@ -130,6 +147,12 @@ def mutate(root, group, action, payload, *, key, dry_run=False):
                 issues.append(Issue("risk", row[id_field], "Sector concentration limit exceeded"))
             if row.get("event_hold_intent") == "yes" and number(row["position_size"]) > number(policy["binary_event_max_position_size_eur"]):
                 issues.append(Issue("risk", row[id_field], "Event-hold position exceeds half-size cap"))
+            from .risk import breakers
+            versions = {p.stem: tomllib.loads(p.read_text(encoding="utf-8"))["learning_phase"]
+                        for p in store.path("data/rule_versions").glob("*.toml")}
+            assessment = breakers(rows, policy, versions)
+            if assessment["status"] != "clear":
+                issues.append(Issue("risk", row[id_field], "Chronological breaker assessment: " + assessment["status"]))
         for record in rows:
             for field in record:
                 if field not in fields:

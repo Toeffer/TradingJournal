@@ -19,6 +19,7 @@ def atomic_write_text(path: Path, text: str, encoding: str = "utf-8") -> None:
         with tempfile.NamedTemporaryFile(
             mode="w",
             encoding=encoding,
+            newline="\n",
             dir=path.parent,
             prefix=f".{path.name}.",
             suffix=".tmp",
@@ -52,7 +53,7 @@ def atomic_write_csv(
             suffix=".tmp",
             delete=False,
         ) as tmp:
-            writer = csv.DictWriter(tmp, fieldnames=fieldnames)
+            writer = csv.DictWriter(tmp, fieldnames=fieldnames, lineterminator="\n")
             writer.writeheader()
             for row in rows:
                 writer.writerow({key: row.get(key, "") for key in fieldnames})

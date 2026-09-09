@@ -8,8 +8,11 @@ import sys
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="tj", description="Trading journal reliability tools")
     parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument("--json", action="store_true", help="Return structured JSON")
     commands = parser.add_subparsers(dest="group", required=True)
     commands.add_parser("validate")
+    migration = commands.add_parser("migrate")
+    migration.add_argument("--dry-run", action="store_true")
     report = commands.add_parser("report")
     report.add_argument("kind", choices=["journal", "proposal", "scanner", "recommendation", "weekly", "health", "all"], default="all", nargs="?")
     report.add_argument("--dry-run", action="store_true")
@@ -28,6 +31,7 @@ def main(argv=None):
     json_output = "--json" in raw
     raw = [arg for arg in raw if arg != "--json"]
     args = parser.parse_args(raw)
+    from jsonschema.exceptions import ValidationError
     try:
         if args.group == "validate":
             from .validation import validate
@@ -37,9 +41,15 @@ def main(argv=None):
             from .reports import report
             result = report(args.root, args.kind, dry_run=args.dry_run)
             status = 0
+        elif args.group == "migrate":
+            from .migration import migrate
+            result = migrate(args.root, dry_run=args.dry_run)
+            status = 0
         else:
             from .journal import mutate
             payload = json.loads(sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf-8"))
+            if not isinstance(payload, dict):
+                raise ValueError("Input must be a JSON object")
             if args.group in {"trade", "proposal"}:
                 result = mutate(args.root, args.group, args.action, payload,
                                 key=args.idempotency_key, dry_run=args.dry_run)
@@ -57,9 +67,25 @@ def main(argv=None):
             for issue in result["errors"] + result["warnings"]:
                 print(f"{issue['kind']}: {issue['record']}: {issue['message']}")
         else:
-            print(("Preview" if args.dry_run else "Saved") + ": " + str(result))
+            prefix = "Preview" if args.dry_run else "Saved"
+            if "record" in result:
+                row = result["record"]
+                record_id = row['trade_id'] if args.group == 'trade' else row['proposal_id']
+                print(f"{prefix} {record_id}: {row['status']}; entry {row['entry_price']}; stop {row.get('current_stop', row.get('stop_price'))}; R {row.get('r_multiple') or row.get('planned_r') or 'unknown'}")
+                for issue in result["issues"]:
+                    print(f"{issue['kind']}: {issue['message']}")
+            elif "results" in result:
+                print(f"{prefix}: {len(result['results'])} outcome results; {len(result['differences'])} comparisons")
+            elif "dataset" in result:
+                print(f"{prefix}: {result['dataset']} ({result['candidate_count']} candidates)")
+            elif "run_id" in result:
+                print(f"{prefix}: research run {result['run_id']}")
+            elif "closed_trades" in result:
+                print(f"{prefix} reports: {result['closed_trades']} closed trades; {result['trades_with_r']} with R; {result['validation_errors']} validation errors")
+            else:
+                print(f"{prefix}: {result}")
         return status
-    except (ValueError, OSError, KeyError) as exc:
+    except (ValueError, OSError, KeyError, TypeError, ValidationError) as exc:
         print(json.dumps({"error": str(exc)}) if json_output else f"Error: {exc}", file=sys.stderr)
         return 1
 
