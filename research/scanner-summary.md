@@ -1,6 +1,6 @@
 # Scanner Signal Summary
 
-Auto-generated from `data/scanner_signals.csv` on 2026-09-04 21:24 UTC. Do not edit by hand.
+Auto-generated from `data/scanner_signals.csv` on 2026-09-08 21:48 UTC. Do not edit by hand.
 
 Not financial advice and not a trade signal. Signal prices are intraday snapshots.
 The 1/3/5/10-day columns are the primary scanner evaluation. The 21-day column is
@@ -10,9 +10,9 @@ provider-mixed samples are descriptive—not evidence of an edge.
 ## Coverage
 
 - Signals recorded: 41
-- With 1-day outcome: 40
+- With 1-day outcome: 41
 - With 10-day outcome: 39
-- With 21-day context outcome: 30
+- With 21-day context outcome: 32
 
 ## Outcomes by score bucket
 
@@ -23,16 +23,16 @@ provider-mixed samples are descriptive—not evidence of an edge.
 |  |  | 5d | primary | 8 | -1.78% | -2.61% | 25% | +3.81% | -4.50% |
 |  |  | 10d | primary | 8 | +0.60% | -0.83% | 50% | +11.67% | -5.50% |
 |  |  | 21d | context | 8 | -7.39% | -6.86% | 25% | +9.44% | -28.21% |
-| 60-69 | 23 | 1d | primary | 22 | -0.66% | -0.03% | 45% | +4.69% | -13.15% |
+| 60-69 | 23 | 1d | primary | 23 | -0.54% | -0.02% | 48% | +4.69% | -13.15% |
 |  |  | 3d | primary | 22 | -0.67% | -0.18% | 50% | +6.63% | -9.72% |
 |  |  | 5d | primary | 22 | -0.63% | -1.27% | 41% | +11.41% | -12.54% |
 |  |  | 10d | primary | 21 | -0.87% | -2.12% | 43% | +20.29% | -14.51% |
-|  |  | 21d | context | 17 | -0.62% | -5.01% | 41% | +45.47% | -20.32% |
+|  |  | 21d | context | 18 | -0.93% | -5.13% | 39% | +45.47% | -20.32% |
 | 70-79 | 8 | 1d | primary | 8 | +1.32% | -0.32% | 50% | +14.72% | -3.97% |
 |  |  | 3d | primary | 8 | -2.10% | -1.87% | 38% | +5.92% | -9.11% |
 |  |  | 5d | primary | 8 | -3.43% | -2.03% | 38% | +4.01% | -12.31% |
 |  |  | 10d | primary | 8 | -4.98% | -6.66% | 38% | +10.43% | -17.93% |
-|  |  | 21d | context | 3 | -19.33% | -18.17% | 0% | -15.93% | -23.90% |
+|  |  | 21d | context | 4 | -14.27% | -17.05% | 25% | +0.91% | -23.90% |
 | 80+ | 2 | 1d | primary | 2 | -3.65% | -3.65% | 50% | +0.31% | -7.60% |
 |  |  | 3d | primary | 2 | -10.66% | -10.66% | 0% | -3.95% | -17.37% |
 |  |  | 5d | primary | 2 | -6.64% | -6.64% | 0% | -6.33% | -6.95% |
@@ -47,13 +47,13 @@ provider-mixed samples are descriptive—not evidence of an edge.
 |  |  | 3d | primary | 22 | -0.31% | +1.01% | 55% | +7.98% | -9.11% |
 |  |  | 5d | primary | 22 | -1.76% | -2.06% | 32% | +11.41% | -12.31% |
 |  |  | 10d | primary | 22 | -1.67% | -4.55% | 41% | +20.29% | -17.93% |
-|  |  | 21d | context | 14 | -4.06% | -10.16% | 36% | +45.47% | -28.21% |
+|  |  | 21d | context | 16 | -3.88% | -7.54% | 38% | +45.47% | -28.21% |
 | alpaca+finviz_manual | 7 | 1d | primary | 7 | -2.14% | +0.31% | 57% | +3.38% | -13.15% |
 |  |  | 3d | primary | 7 | -5.38% | -2.71% | 14% | +0.33% | -17.37% |
 |  |  | 5d | primary | 7 | -5.20% | -4.50% | 14% | +2.72% | -12.54% |
 |  |  | 10d | primary | 7 | -4.95% | -6.82% | 43% | +3.11% | -13.37% |
 |  |  | 21d | context | 7 | -8.70% | -12.73% | 14% | +18.37% | -20.74% |
-| yahoo | 12 | 1d | primary | 11 | -0.13% | -0.13% | 36% | +4.69% | -3.97% |
+| yahoo | 12 | 1d | primary | 12 | +0.07% | -0.09% | 42% | +4.69% | -3.97% |
 |  |  | 3d | primary | 11 | +0.09% | +0.05% | 55% | +4.05% | -4.67% |
 |  |  | 5d | primary | 11 | +0.56% | +0.07% | 55% | +5.44% | -2.66% |
 |  |  | 10d | primary | 10 | -0.21% | -2.00% | 40% | +10.43% | -7.38% |
@@ -63,7 +63,7 @@ provider-mixed samples are descriptive—not evidence of an edge.
 
 | Group | Signals | Horizon | Role | Filled | Avg | Median | Hit rate | Best | Worst |
 |---|---:|---|---|---:|---:|---:|---:|---:|---:|
-| EU-XETRA | 12 | 1d | primary | 11 | -0.13% | -0.13% | 36% | +4.69% | -3.97% |
+| EU-XETRA | 12 | 1d | primary | 12 | +0.07% | -0.09% | 42% | +4.69% | -3.97% |
 |  |  | 3d | primary | 11 | +0.09% | +0.05% | 55% | +4.05% | -4.67% |
 |  |  | 5d | primary | 11 | +0.56% | +0.07% | 55% | +5.44% | -2.66% |
 |  |  | 10d | primary | 10 | -0.21% | -2.00% | 40% | +10.43% | -7.38% |
@@ -72,13 +72,13 @@ provider-mixed samples are descriptive—not evidence of an edge.
 |  |  | 3d | primary | 29 | -1.53% | -0.56% | 45% | +7.98% | -17.37% |
 |  |  | 5d | primary | 29 | -2.59% | -3.05% | 28% | +11.41% | -12.54% |
 |  |  | 10d | primary | 29 | -2.46% | -4.74% | 41% | +20.29% | -17.93% |
-|  |  | 21d | context | 21 | -5.61% | -11.43% | 29% | +45.47% | -28.21% |
+|  |  | 21d | context | 23 | -5.35% | -8.89% | 30% | +45.47% | -28.21% |
 
 ## Runner board
 
 | Date | Ticker | Market | Score | Signal price | Day move | 1d | 5d | 10d | 21d context |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 2026-09-04 | VOW3.DE | EU-XETRA | 65 | 81.3000 | +6.47% | — | — | — | — |
+| 2026-09-04 | VOW3.DE | EU-XETRA | 65 | 81.3000 | +6.47% | +2.21% | — | — | — |
 | 2026-08-26 | DBK.DE | EU-XETRA | 66 | 34.4850 | +3.87% | -0.13% | +0.07% | — | — |
 | 2026-08-21 | HOOD | US | 60 | 106.2300 | +11.70% | -0.02% | -1.94% | +16.66% | — |
 | 2026-08-13 | TKA.DE | EU-XETRA | 70 | 13.5250 | +9.07% | +1.59% | -2.66% | +10.43% | — |
@@ -87,8 +87,8 @@ provider-mixed samples are descriptive—not evidence of an edge.
 | 2026-08-12 | SMCI | US | 70 | 36.1750 | +14.15% | +14.72% | +0.68% | +5.46% | — |
 | 2026-08-10 | PLTR | US | 68 | 178.7800 | +3.94% | -1.36% | -2.53% | -2.12% | — |
 | 2026-08-10 | JOBY | US | 70 | 8.8950 | +3.01% | -2.59% | -12.31% | -17.93% | — |
-| 2026-08-07 | PLTR | US | 70 | 170.1400 | +9.10% | +4.17% | +4.01% | +1.60% | — |
-| 2026-08-07 | PATH | US | 67 | 14.9400 | +6.75% | +0.20% | +6.83% | +5.56% | — |
+| 2026-08-07 | PLTR | US | 70 | 170.1400 | +9.10% | +4.17% | +4.01% | +1.60% | +0.91% |
+| 2026-08-07 | PATH | US | 67 | 14.9400 | +6.75% | +0.20% | +6.83% | +5.56% | -6.19% |
 | 2026-08-07 | HAG.DE | EU-XETRA | 70 | 94.8000 | +4.98% | -3.97% | +0.53% | -6.71% | -15.93% |
 | 2026-08-06 | R3NK.DE | EU-XETRA | 68 | 52.2600 | +7.75% | +1.76% | -2.28% | -6.37% | -16.61% |
 | 2026-08-04 | PLTR | US | 65 | 158.3000 | +25.74% | +0.56% | +11.41% | +9.97% | +6.06% |
