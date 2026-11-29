@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-11-29",
+  "generated_at": "2026-11-29T21:40:34Z",
+  "model": "Claude Opus 5 (claude-opus-5), Claude Code scheduled run",
+  "research_mode": "continuity-first, catalyst-first discovery, in-session skeptical red-team pass (not an independent second channel this run)",
+  "repository_commit": "a68c0a8738e744cfd85fcb4ea86500af7d27fae9",
+  "method": "catalyst-first",
+  "enabled_sources": [
+    "repository: data/research_snapshot.csv (0 rows) and research/snapshots/research_snapshot-2026-11-29.csv",
+    "repository: data/recommendations.csv, data/recommendation_reviews.csv, research/recommendation-book.md",
+    "repository: trades.csv, data/proposals.csv",
+    "repository: research/candidates-2026-10-25.md ... candidates-2026-11-22.md and research/manifests/candidates-2026-11-15.json, candidates-2026-11-22.json",
+    "repository: research/scans/scan-eu-2026-11-24-0236.md ... scan-eu-2026-11-28-0111.md, data/scanner_signals.csv, data/market_regime.csv",
+    "web search summaries (leads only; no page could be opened)",
+    "BLOCKED: all external HTTPS hosts except GitHub (403 CONNECT at the session egress proxy), so no issuer IR page, SEC filing, exchange notice, eToro market page or market-data provider could be opened"
+  ],
+  "input_snapshot": "data/research_snapshot.csv",
+  "input_snapshot_sha256": "564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334",
+  "source_counts": {
+    "opened": 0,
+    "primary": 0
+  },
+  "candidates": [
+    {
+      "ticker": "NDA.DE",
+      "company": "Aurubis AG",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "source_tag": "routine",
+      "rejection_reason": "Best new EU lead of the run and the one to re-verify first, but rejected on evidence: a search summary of Aurubis' own Q2 2025/26 interim report and a MarketScreener calendar row both point to an FY2025/26 annual report on 2026-12-02 (3 days away, inside the actionable horizon) and neither page could be opened. Market cap, 20-day volume and eToro availability are all unverified, and the repository snapshot is empty, so no structured market-data source exists. Primary-source verification was impossible this run: every non-GitHub host is refused by the session egress policy (HTTP 403 on CONNECT for sec.gov, issuer IR domains, etoro.com and all market-data providers tested), so no issuer page, filing, exchange notice or dated market-data row could be opened. Per research_method/verification.md a search summary cannot verify a date, so date_status is secondary_only at best and the lead is REJECT until it can be verified.",
+      "evidence": [
+        {
+          "claim": "Search summary reports Aurubis' interim report listing 'Annual Report 2025/26 December 2, 2026', and a MarketScreener calendar row 'Earnings release - Annual 2026, 2026-12-02 16:00'.",
+          "source_type": "reputable_secondary",
+          "location": "WebSearch result summary, not opened: https://www.aurubis.com/dam/jcr:7c0020b1-468a-4ddd-a632-bf54b2f6764b/ and https://www.marketscreener.com/quote/stock/AURUBIS-AG-436439/calendar/",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Session egress policy refuses all tested non-GitHub hosts (403 CONNECT: www.sec.gov, stockanalysis.com, finance.yahoo.com, www.etoro.com, www.deutsche-boerse.com, stoxx.com, issuer IR domains); only api.github.com answered. No primary source could be opened.",
+          "source_type": "repository",
+          "location": "bash: curl -o /dev/null -w %{http_code} probe of 14 hosts in this session",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Canonical snapshot data/research_snapshot.csv regenerated and archived this run holds 0 rows (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334), so no candidate has a repository market-data row.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.meta.json and research/snapshots/research_snapshot-2026-11-29.csv",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        }
+      ],
+      "classification": "REJECT",
+      "red_team_verdict": "REJECT"
+    },
+    {
+      "ticker": "HBH.DE",
+      "company": "Hornbach Holding AG & Co. KGaA",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "source_tag": "routine",
+      "rejection_reason": "Would sit in the Early Watch window (Q3 quarterly statement reported as 2026-12-22, 23 days away) but the IR calendar page could not be opened and the search result itself flags the page as older. Hornbach's XETRA turnover is also likely at or below the ETORO_TRADEABILITY.md non-US preferred floor of USD 5m average daily value, which could not be measured from any reachable dated source. Primary-source verification was impossible this run: every non-GitHub host is refused by the session egress policy (HTTP 403 on CONNECT for sec.gov, issuer IR domains, etoro.com and all market-data providers tested), so no issuer page, filing, exchange notice or dated market-data row could be opened. Per research_method/verification.md a search summary cannot verify a date, so date_status is secondary_only at best and the lead is REJECT until it can be verified.",
+      "evidence": [
+        {
+          "claim": "Search summary of Hornbach Holding's IR financial calendar lists 'Publication Quarterly Statement (call-date Q3)' on 22 December 2026; the result notes the page is an older copy.",
+          "source_type": "reputable_secondary",
+          "location": "WebSearch result summary, not opened: https://www.hornbach-holding.de/en/investor-relations/financial-calendar",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Session egress policy refuses all tested non-GitHub hosts (403 CONNECT: www.sec.gov, stockanalysis.com, finance.yahoo.com, www.etoro.com, www.deutsche-boerse.com, stoxx.com, issuer IR domains); only api.github.com answered. No primary source could be opened.",
+          "source_type": "repository",
+          "location": "bash: curl -o /dev/null -w %{http_code} probe of 14 hosts in this session",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "EU scanner runs 2026-11-24 through 2026-11-28 scored 46 XETRA/LSE tickers each and recorded 0 candidates at or above the alert threshold; no watchlist rows either.",
+          "source_type": "repository",
+          "location": "research/scans/scan-eu-2026-11-24-0236.md ... scan-eu-2026-11-28-0111.md",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        }
+      ],
+      "classification": "REJECT",
+      "red_team_verdict": "REJECT"
+    },
+    {
+      "ticker": "SZU.DE",
+      "company": "Suedzucker AG",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "source_tag": "routine",
+      "rejection_reason": "Screened out at discovery: no event inside the 42-day discovery horizon. Search summaries of Suedzucker's own financial calendar show the next quarterly statement dated 2027-04-26, and the only nearby aggregator row (Q2 2027 on 2026-10-08) is already past. An undated theme is not a catalyst.",
+      "evidence": [
+        {
+          "claim": "Search summary of Suedzucker's IR financial calendar shows a Q3 quarterly statement dated 26.04.2027 and no December 2026 entry.",
+          "source_type": "reputable_secondary",
+          "location": "WebSearch result summary, not opened: https://www.suedzuckergroup.com/en/investor-relations/financial-calendar",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "EU scanner runs 2026-11-24 through 2026-11-28 scored 46 XETRA/LSE tickers each and recorded 0 candidates at or above the alert threshold; no watchlist rows either.",
+          "source_type": "repository",
+          "location": "research/scans/scan-eu-2026-11-24-0236.md ... scan-eu-2026-11-28-0111.md",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        }
+      ],
+      "classification": "REJECT",
+      "red_team_verdict": "REJECT"
+    },
+    {
+      "ticker": "S92.DE",
+      "company": "SMA Solar Technology AG",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "source_tag": "routine",
+      "rejection_reason": "Screened out at discovery: the Q3 2026 release on 2026-11-12 has already happened and the next annual announcement is reported as unscheduled (prior year 2026-03-26), i.e. outside the 42-day horizon. Market cap is also likely below the USD 500m configured floor and no dated liquidity source was reachable.",
+      "evidence": [
+        {
+          "claim": "Search summary of a MarketScreener calendar shows SMA Solar's Q3 2026 earnings release on 2026-11-12 (past) with no 2026 annual date given; prior-year annual was 2026-03-26.",
+          "source_type": "other",
+          "location": "WebSearch result summary, not opened: https://uk.marketscreener.com/quote/stock/SMA-SOLAR-TECHNOLOGY-AG-3690737/calendar/",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "EU scanner runs 2026-11-24 through 2026-11-28 scored 46 XETRA/LSE tickers each and recorded 0 candidates at or above the alert threshold; no watchlist rows either.",
+          "source_type": "repository",
+          "location": "research/scans/scan-eu-2026-11-24-0236.md ... scan-eu-2026-11-28-0111.md",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        }
+      ],
+      "classification": "REJECT",
+      "red_team_verdict": "REJECT"
+    },
+    {
+      "ticker": "KTN.DE",
+      "company": "Kontron AG",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "source_tag": "routine",
+      "rejection_reason": "Screened out at discovery: the Q3 2026 release on 2026-11-05 is past and no further date falls inside the 42-day discovery horizon (prior-year annual results 2026-03-25). No current structure either: five consecutive EU scanner runs recorded zero alerts across the 46-ticker XETRA/LSE universe.",
+      "evidence": [
+        {
+          "claim": "Search summary of a MarketScreener calendar shows Kontron's Q3 2026 earnings release on 2026-11-05 (past) and no 2026 annual results date.",
+          "source_type": "other",
+          "location": "WebSearch result summary, not opened: https://www.marketscreener.com/quote/stock/KONTRON-AG-5451138/calendar/",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "EU scanner runs 2026-11-24 through 2026-11-28 scored 46 XETRA/LSE tickers each and recorded 0 candidates at or above the alert threshold; no watchlist rows either.",
+          "source_type": "repository",
+          "location": "research/scans/scan-eu-2026-11-24-0236.md ... scan-eu-2026-11-28-0111.md",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        }
+      ],
+      "classification": "REJECT",
+      "red_team_verdict": "REJECT"
+    },
+    {
+      "ticker": "TUI1.DE",
+      "company": "TUI AG",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "source_tag": "prior_report",
+      "rejection_reason": "Carry-over discipline, not a new idea. REC-TUI1-2026-1101 was marked expired on 2026-11-22 after four weekly reviews without any trigger, stop or target ever being defined. Its FY2026 results are now 10 days away (2026-12-09 per the prior report's verified issuer source), which is exactly when a stale watch is most tempting to restart. No genuinely new evidence exists this run, no primary source could be re-opened, and the first-mention clock must not be silently reset. The terminal record stands.",
+      "evidence": [
+        {
+          "claim": "Registry row REC-TUI1-2026-1101 carries status expired / action remove as of 2026-11-22T17:59:26Z at reference price EUR 6.86, with removal_condition stating a new post-results thesis requires new evidence.",
+          "source_type": "repository",
+          "location": "data/recommendations.csv and data/recommendation_reviews.csv",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Session egress policy refuses all tested non-GitHub hosts (403 CONNECT: www.sec.gov, stockanalysis.com, finance.yahoo.com, www.etoro.com, www.deutsche-boerse.com, stoxx.com, issuer IR domains); only api.github.com answered. No primary source could be opened.",
+          "source_type": "repository",
+          "location": "bash: curl -o /dev/null -w %{http_code} probe of 14 hosts in this session",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        }
+      ],
+      "classification": "REJECT",
+      "red_team_verdict": "REJECT"
+    },
+    {
+      "ticker": "PATH",
+      "company": "UiPath Inc.",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "source_tag": "prior_report",
+      "rejection_reason": "Carry-over discipline. REC-PATH-2026-1108 expired on 2026-11-15 without a setup; its Q3 FY2027 results are now reported as 4 days away (2026-12-03). A nearing binary earnings date is not new evidence and not a setup, and this run could open no primary source to re-verify the date. The expired record stands; it is not resurrected for a third time.",
+      "evidence": [
+        {
+          "claim": "Registry row REC-PATH-2026-1108 carries status expired / action remove as of 2026-11-15T18:01:18Z at reference price USD 13.27 after an 'Early Watch expired as earnings entered 0-21 day window without valid setup' review.",
+          "source_type": "repository",
+          "location": "data/recommendations.csv",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Session egress policy refuses all tested non-GitHub hosts (403 CONNECT: www.sec.gov, stockanalysis.com, finance.yahoo.com, www.etoro.com, www.deutsche-boerse.com, stoxx.com, issuer IR domains); only api.github.com answered. No primary source could be opened.",
+          "source_type": "repository",
+          "location": "bash: curl -o /dev/null -w %{http_code} probe of 14 hosts in this session",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        }
+      ],
+      "classification": "REJECT",
+      "red_team_verdict": "REJECT"
+    },
+    {
+      "ticker": "SIG",
+      "company": "Signet Jewelers Limited",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "source_tag": "routine",
+      "rejection_reason": "Rejected twice over. First, the date is unresolved: aggregators give 2026-12-01, 2026-12-02 and 2026-12-08 for the same Q3 release, one of them labelled 'Confirmed' and 'estimated' on the same page, and no issuer timing release could be opened. Second, even a correct date would only define a binary event with a reported option-implied move of about +/-14.4%; anticipating it is the pre-earnings gamble RISK_RULES.md and SETUPS.md both exclude, and a post-earnings-drift setup cannot be built before the print exists. Primary-source verification was impossible this run: every non-GitHub host is refused by the session egress policy (HTTP 403 on CONNECT for sec.gov, issuer IR domains, etoro.com and all market-data providers tested), so no issuer page, filing, exchange notice or dated market-data row could be opened. Per research_method/verification.md a search summary cannot verify a date, so date_status is secondary_only at best and the lead is REJECT until it can be verified.",
+      "evidence": [
+        {
+          "claim": "Search summary shows three conflicting Q3 dates for SIG (Yahoo Finance 2026-12-02, TipRanks 2026-12-08 marked both confirmed and estimated, Public.com projection 2026-12-01) and an option-implied move of about +/-14.4%; no issuer timing announcement was found.",
+          "source_type": "other",
+          "location": "WebSearch result summaries, not opened: finance.yahoo.com/quote/SIG/, tipranks.com/stocks/sig/earnings, public.com/stocks/sig/earnings, earnings-watcher.com/wiki/sig-implied-move",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Session egress policy refuses all tested non-GitHub hosts (403 CONNECT: www.sec.gov, stockanalysis.com, finance.yahoo.com, www.etoro.com, www.deutsche-boerse.com, stoxx.com, issuer IR domains); only api.github.com answered. No primary source could be opened.",
+          "source_type": "repository",
+          "location": "bash: curl -o /dev/null -w %{http_code} probe of 14 hosts in this session",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Newest repository market-regime row (2026-11-28T03:39:47+01:00) is defensive: SPY 728.86 below its 757.26 50-day average, breadth 17.0% above the 20-day average, cross-asset score -1.",
+          "source_type": "repository",
+          "location": "data/market_regime.csv (last row)",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        }
+      ],
+      "classification": "REJECT",
+      "red_team_verdict": "REJECT"
+    },
+    {
+      "ticker": "GTLB",
+      "company": "GitLab Inc.",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "source_tag": "routine",
+      "rejection_reason": "Only an aggregator calendar row places GitLab's fiscal Q3 release on 2026-12-01 and no issuer announcement could be opened, so the date is secondary_only. The lead is also pre-earnings anticipation into a high-multiple software name during a defensive repository regime, with no reachable dated market data to size liquidity or structure. Primary-source verification was impossible this run: every non-GitHub host is refused by the session egress policy (HTTP 403 on CONNECT for sec.gov, issuer IR domains, etoro.com and all market-data providers tested), so no issuer page, filing, exchange notice or dated market-data row could be opened. Per research_method/verification.md a search summary cannot verify a date, so date_status is secondary_only at best and the lead is REJECT until it can be verified.",
+      "evidence": [
+        {
+          "claim": "Search summary of an earnings-calendar aggregator lists GTLB among 2026-12-01 reporters (after close); the same summary states these are projected dates to treat as tentative until companies confirm.",
+          "source_type": "other",
+          "location": "WebSearch result summary, not opened: https://www.earningswhispers.com/calendar/20261201",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Session egress policy refuses all tested non-GitHub hosts (403 CONNECT: www.sec.gov, stockanalysis.com, finance.yahoo.com, www.etoro.com, www.deutsche-boerse.com, stoxx.com, issuer IR domains); only api.github.com answered. No primary source could be opened.",
+          "source_type": "repository",
+          "location": "bash: curl -o /dev/null -w %{http_code} probe of 14 hosts in this session",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Newest repository market-regime row (2026-11-28T03:39:47+01:00) is defensive: SPY 728.86 below its 757.26 50-day average, breadth 17.0% above the 20-day average, cross-asset score -1.",
+          "source_type": "repository",
+          "location": "data/market_regime.csv (last row)",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        }
+      ],
+      "classification": "REJECT",
+      "red_team_verdict": "REJECT"
+    },
+    {
+      "ticker": "WGO",
+      "company": "Winnebago Industries Inc.",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "source_tag": "routine",
+      "rejection_reason": "Aggregator calendars place a fiscal Q1 release somewhere in 2026-12-16..18 with no issuer confirmation reachable, and the search result itself notes that coverage of that window is thin. Pre-earnings anticipation into an unverified date in a defensive regime, with no dated market-data row to check the USD 25m average-dollar-volume floor. Primary-source verification was impossible this run: every non-GitHub host is refused by the session egress policy (HTTP 403 on CONNECT for sec.gov, issuer IR domains, etoro.com and all market-data providers tested), so no issuer page, filing, exchange notice or dated market-data row could be opened. Per research_method/verification.md a search summary cannot verify a date, so date_status is secondary_only at best and the lead is REJECT until it can be verified.",
+      "evidence": [
+        {
+          "claim": "Search summary lists WGO on a 2026-12-16..18 earnings calendar alongside ACN, CTAS and CCL, and states results for 2026-12-17..18 are thin and dates often unconfirmed.",
+          "source_type": "other",
+          "location": "WebSearch result summary, not opened: https://www.earningswhispers.com/calendar/20261215",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Session egress policy refuses all tested non-GitHub hosts (403 CONNECT: www.sec.gov, stockanalysis.com, finance.yahoo.com, www.etoro.com, www.deutsche-boerse.com, stoxx.com, issuer IR domains); only api.github.com answered. No primary source could be opened.",
+          "source_type": "repository",
+          "location": "bash: curl -o /dev/null -w %{http_code} probe of 14 hosts in this session",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Newest US scanner signal row is GRAB dated 2026-11-06, outside the 7-day SCANNER_LOOKBACK_DAYS window, so no current US scanner lead exists.",
+          "source_type": "repository",
+          "location": "data/scanner_signals.csv (last row)",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        }
+      ],
+      "classification": "REJECT",
+      "red_team_verdict": "REJECT"
+    },
+    {
+      "ticker": "GNSS",
+      "company": "Genasys Inc.",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "source_tag": "routine",
+      "rejection_reason": "Rejected on the hard configured universe filter, independently of this run's verification problem: Genasys is a micro-cap far below the USD 500m MARKET_CAP_MIN and its average dollar volume is nowhere near the USD 25m US floor, so the 2026-12-15 FY2026 results date surfaced from its 8-K exhibit cannot make it a candidate. Recorded to show the lead was seen and screened, not missed.",
+      "evidence": [
+        {
+          "claim": "Search summary of a Genasys Form 8-K exhibit states the company plans to release complete fiscal fourth quarter and full fiscal year 2026 results after market close on Tuesday, 2026-12-15.",
+          "source_type": "reputable_secondary",
+          "location": "WebSearch result summary, not opened: https://www.sec.gov/Archives/edgar/data/0000924383/000119312526437101/gnss-ex99_1.htm",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Session egress policy refuses all tested non-GitHub hosts (403 CONNECT: www.sec.gov, stockanalysis.com, finance.yahoo.com, www.etoro.com, www.deutsche-boerse.com, stoxx.com, issuer IR domains); only api.github.com answered. No primary source could be opened.",
+          "source_type": "repository",
+          "location": "bash: curl -o /dev/null -w %{http_code} probe of 14 hosts in this session",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        }
+      ],
+      "classification": "REJECT",
+      "red_team_verdict": "REJECT"
+    },
+    {
+      "ticker": "CALM",
+      "company": "Cal-Maine Foods Inc.",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "source_tag": "routine",
+      "rejection_reason": "Would fall in the Early Watch window (reported 2027-01-06, 38 days away) but every source is a third-party projection: one of them explicitly says to stay tuned for a confirmed earnings date once announced. An Early Watch classification requires a verified date, which no reachable source can supply this run, and no nearer verified trigger exists. Primary-source verification was impossible this run: every non-GitHub host is refused by the session egress policy (HTTP 403 on CONNECT for sec.gov, issuer IR domains, etoro.com and all market-data providers tested), so no issuer page, filing, exchange notice or dated market-data row could be opened. Per research_method/verification.md a search summary cannot verify a date, so date_status is secondary_only at best and the lead is REJECT until it can be verified.",
+      "evidence": [
+        {
+          "claim": "Search summary shows Investing.com and Public.com both scheduling CALM's next report for 2027-01-06 while nextearningsdate.com labels it a projection pending confirmation.",
+          "source_type": "other",
+          "location": "WebSearch result summaries, not opened: investing.com/equities/cal-maine-foods-earnings, public.com/stocks/calm/earnings, nextearningsdate.com/calm.html",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Session egress policy refuses all tested non-GitHub hosts (403 CONNECT: www.sec.gov, stockanalysis.com, finance.yahoo.com, www.etoro.com, www.deutsche-boerse.com, stoxx.com, issuer IR domains); only api.github.com answered. No primary source could be opened.",
+          "source_type": "repository",
+          "location": "bash: curl -o /dev/null -w %{http_code} probe of 14 hosts in this session",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Canonical snapshot data/research_snapshot.csv regenerated and archived this run holds 0 rows (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334), so no candidate has a repository market-data row.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.meta.json and research/snapshots/research_snapshot-2026-11-29.csv",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        }
+      ],
+      "classification": "REJECT",
+      "red_team_verdict": "REJECT"
+    },
+    {
+      "ticker": "GBX",
+      "company": "The Greenbrier Companies Inc.",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "source_tag": "routine",
+      "rejection_reason": "Date unresolved and the conflict spans the horizon boundary: 2027-01-01 (33 days, marked both 'Confirmed' and 'TBA' on sibling pages) versus 2027-01-14 (46 days, outside the 42-day discovery horizon entirely), while the only filing-derived date in the results, 2027-01-06, is the annual meeting and not an earnings release. Mistaking a shareholder meeting for a results date is exactly the error the verification gate exists to catch. Primary-source verification was impossible this run: every non-GitHub host is refused by the session egress policy (HTTP 403 on CONNECT for sec.gov, issuer IR domains, etoro.com and all market-data providers tested), so no issuer page, filing, exchange notice or dated market-data row could be opened. Per research_method/verification.md a search summary cannot verify a date, so date_status is secondary_only at best and the lead is REJECT until it can be verified.",
+      "evidence": [
+        {
+          "claim": "Search summary gives conflicting GBX earnings dates (TipRanks 2027-01-01 'Confirmed' versus the same site's Swiss listing 'TBA', StockInvest 2027-01-14) and notes the SEC DEF 14A meeting date of 2027-01-06 is not an earnings release.",
+          "source_type": "other",
+          "location": "WebSearch result summaries, not opened: tipranks.com/stocks/gbx/earnings, stockinvest.us/earnings-report/GBX, sec.gov/Archives/edgar/data/0000923120/000119312526463448/d228055ddef14a.htm",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        },
+        {
+          "claim": "Session egress policy refuses all tested non-GitHub hosts (403 CONNECT: www.sec.gov, stockanalysis.com, finance.yahoo.com, www.etoro.com, www.deutsche-boerse.com, stoxx.com, issuer IR domains); only api.github.com answered. No primary source could be opened.",
+          "source_type": "repository",
+          "location": "bash: curl -o /dev/null -w %{http_code} probe of 14 hosts in this session",
+          "published_at": null,
+          "accessed_at": "2026-11-29T21:38:00Z"
+        }
+      ],
+      "classification": "REJECT",
+      "red_team_verdict": "REJECT"
+    }
+  ]
+}
