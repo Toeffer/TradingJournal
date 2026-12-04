@@ -1,23 +1,21 @@
 # Rolling Recommendation Book
 
-Auto-generated from `data/recommendations.csv`. Research decisions are not trade executions.
+Auto-generated-style summary of `data/recommendations.csv`. Research decisions are not executions.
 
 ## Current decision load
 
-- Active recommendations: 1
-- Archived/removed recommendations: 1
-- Actions: monitor: 1
+- Active recommendations: 0
+- Archived/removed recommendations: 5
+- Actions: none active
 
 ## Active recommendations
 
-| Ticker | Status | This week | Setup | Trigger | Expiry | Stop | Target | Next review |
-|---|---|---|---|---:|---|---:|---:|---|
-| FTK.DE | new | monitor | — | — | — | — | — | 2026-09-13 |
-
-### Decision reasons
-
-- **FTK.DE** — monitor: Primary-source-verified October 5 monthly KPI release is 29 days away; eToro stock tradeability, core market cap and preferred liquidity pass, but no canonical multi-session structure exists for an entry.
+No active recommendations. **NO NEW TRADE**.
 
 ## Recently removed
 
-- **CELC** — archived: Archive management recommendation after the human confirms trade closure or journal reconciliation. SATISFIED 2026-08-10.
+- **TUI1.DE** — expired: December 9 results now 17 days away; €6.86 November 20 close versus €6.956 first mention; no valid structure-based setup or ≥1.5R.
+- **PATH** — expired: December 3 earnings entered actionable horizon without a complete setup.
+- **FTK.DE** — invalidated: no valid setup before catalyst.
+- **LW** — expired: no valid setup before catalyst.
+- **CELC** — archived: linked trade confirmed closed.
