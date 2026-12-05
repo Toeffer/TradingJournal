@@ -1,9 +1,13 @@
 # CLAUDE.md — TradingJournal
 
-Personal swing-trade journal and research system. No application code — the repo
-is structured data (CSV), documentation (Markdown), and Claude Code integration.
+Personal swing-trade journal and research system with a Python CLI, structured
+CSV/JSON records, reproducible market inputs, and assistant integration.
 
 ## Reading order
+
+Version 2 includes a Python package and transactional CLI. Read
+[docs/WORKFLOWS.md](docs/WORKFLOWS.md) for current commands and ownership;
+the historical format instructions remain applicable to legacy records.
 
 1. `AGENTS.md` — how the journal works (intents, CSV schema, logging/closing/stats/review rules)
 2. `RISK_RULES.md` — personal risk framework (position sizing, loss limits, earnings policy)
