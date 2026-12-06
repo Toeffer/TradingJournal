@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-06",
+  "generated_at": "2026-12-06T21:40:00Z",
+  "model": "Claude Opus 5 (claude-opus-5), scheduled weekly research run",
+  "research_mode": "continuity-first, catalyst-first discovery, separate skeptical red-team pass; primary-source verification blocked by the session network policy",
+  "repository_commit": "eb70fbdaf5bc5509684ed966a2e24a14bad5a6c4",
+  "method": "catalyst-first",
+  "enabled_sources": [
+    "repository: data/research_snapshot.csv (archived research/snapshots/research_snapshot-2026-12-06.csv)",
+    "repository: data/eu_quote_history.csv",
+    "repository: data/scanner_signals.csv, data/market_regime.csv",
+    "repository: data/recommendations.csv, data/recommendation_reviews.csv, research/recommendation-book.md",
+    "repository: research/candidates-2026-10-25.md ... research/candidates-2026-11-22.md and matching manifests",
+    "repository: research/scans/scan-2026-12-05-0324.md, research/scans/scan-eu-2026-12-05-0028.md",
+    "web search (WebSearch tool) for catalyst leads",
+    "BLOCKED: direct primary-source retrieval (WebFetch and curl) - the session egress policy refused every issuer, exchange, regulator and market-data host tried"
+  ],
+  "input_snapshot": "data/research_snapshot.csv",
+  "input_snapshot_sha256": "85afbb943284cb3f28c858e186a459de33275c0400ce09d7e35028df59f8e6ca",
+  "source_counts": {
+    "opened": 30,
+    "primary": 0
+  },
+  "candidates": [
+    {
+      "ticker": "BFSA.DE",
+      "company": "Befesa S.A.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Verification gate. The index mechanic (SDAX to MDAX, effective 2026-12-21, 15 days) is only secondary_only: the STOXX December 3, 2026 announcement (stoxx.com) and the Deutsche Boerse index-news page (live.deutsche-boerse.com) both failed to resolve through this session's egress proxy, so no primary source was opened. No dated structured market-data row exists for BFSA.DE in data/research_snapshot.csv or data/eu_quote_history.csv, and eToro Germany availability could not be verified (etoro.com blocked). Under ETORO_TRADEABILITY.md the unverifiable broker gate is an independent rejection.",
+      "red_team_argument": "Even with a verified date this is a weak flow event: the review was announced December 3-4, so index-tracker demand is already public and an SDAX-to-MDAX promotion moves little passive AUM. The inclusion pop, if any, normally happens on announcement rather than on the effective date, so a December entry buys the crowded side of a known mechanic.",
+      "evidence": [
+        {
+          "claim": "Befesa moves from SDAX to MDAX, replacing SUSS MicroTec, effective December 21, 2026, per the Deutsche Boerse/STOXX December index review announced December 3-4, 2026.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.netz-trends.de/mdax-befesa-suss-microtec-dezember-2026/ (via WebSearch; issuer and index-operator pages could not be opened)",
+          "published_at": "2026-12-04",
+          "accessed_at": "2026-12-06T21:36:00Z"
+        },
+        {
+          "claim": "Befesa guides to EUR 286-296 million 2026 adjusted EBITDA, described by the company as a record, in the release accompanying the MDAX return.",
+          "source_type": "reputable_secondary",
+          "location": "https://news.europawire.eu/befesas-return-to-germanys-mdax-comes-with-record-earnings-outlook-and-lower-leverage/2026/12/05/13/31/05/192268/ (via WebSearch)",
+          "published_at": "2026-12-05",
+          "accessed_at": "2026-12-06T21:36:00Z"
+        },
+        {
+          "claim": "No BFSA.DE row exists in the canonical snapshot or the accumulated EU quote history, so no dated structured market data is available for this name in this run.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv; data/eu_quote_history.csv",
+          "published_at": "2026-12-06",
+          "accessed_at": "2026-12-06T21:35:33Z"
+        }
+      ]
+    },
+    {
+      "ticker": "SMHN.DE",
+      "company": "SUSS MicroTec SE",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Direction and verification both fail. The MDAX-to-SDAX demotion effective 2026-12-21 would be a short-side flow thesis; the account is an eToro stocks/shares long-only learning-phase account under RISK_RULES.md and MASTERPLAN.md excludes leverage/CFD routes, so there is no allowed instrument for the thesis. The date is also secondary_only (index-operator and exchange hosts blocked) and no dated market-data row exists in the repository.",
+      "red_team_argument": "A demotion is the mirror image of a weak promotion: small passive outflow, already announced, and the semiconductor-equipment tape dominates it. Even if shortable, the setup would be a thematic guess dressed as a mechanic.",
+      "evidence": [
+        {
+          "claim": "SUSS MicroTec drops from MDAX to SDAX effective December 21, 2026 in the same December review.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.netz-trends.de/mdax-befesa-suss-microtec-dezember-2026/ (via WebSearch)",
+          "published_at": "2026-12-04",
+          "accessed_at": "2026-12-06T21:36:00Z"
+        },
+        {
+          "claim": "Learning-phase rules define EUR-capital long stock positions only, with leverage and CFDs excluded.",
+          "source_type": "repository",
+          "location": "RISK_RULES.md; MASTERPLAN.md",
+          "published_at": "2026-12-06",
+          "accessed_at": "2026-12-06T21:34:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "GXI.DE",
+      "company": "Gerresheimer AG",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Two unverified events, no setup. The SDAX addition effective 2026-12-21 is secondary_only (index-operator host blocked) and the Q3 quarterly statement is given by the issuer calendar only as 'December 2026' with no opened date; one secondary source placed it on November 25, 2026, which contradicts the company page, so the date status is unverified rather than derived. No dated structured market data exists for GXI.DE in the repository and eToro availability could not be verified.",
+      "red_team_argument": "A name entering the SDAX after a long derating is a value story, not a swing setup, and preliminary Q3 figures (revenue +8% to EUR 605m, adjusted EBITDA EUR 103m) are already public, so the reporting event carries less incremental information than it appears to.",
+      "evidence": [
+        {
+          "claim": "Gerresheimer and adesso join the SDAX effective December 21, 2026, replacing Energiekontor and Medios.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.netz-trends.de/mdax-befesa-suss-microtec-dezember-2026/ (via WebSearch)",
+          "published_at": "2026-12-04",
+          "accessed_at": "2026-12-06T21:36:00Z"
+        },
+        {
+          "claim": "The issuer financial calendar places the Q3 quarterly statement in December 2026 without a day; preliminary Q3 revenue was EUR 605 million (+8% year on year) with adjusted EBITDA of EUR 103 million.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.ad-hoc-news.de/boerse/news/corporate-news/gerresheimer-stock-posts-8-prozent-q3-growth-as-margins-narrow/70449996 (via WebSearch; gerresheimer.com could not be opened)",
+          "published_at": "2026-11-25",
+          "accessed_at": "2026-12-06T21:38:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "ADN1.DE",
+      "company": "adesso SE",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Verification and liquidity. The SDAX addition effective 2026-12-21 is secondary_only, no reporting calendar could be found for the company in this run, and no dated market-data row exists in the repository. An SDAX entrant of this size sits at or below the ETORO_TRADEABILITY.md non-US preferred floor of USD 5m average daily value, which could not be measured from any available dated source, and eToro availability is unverified.",
+      "red_team_argument": "An IT-services consultancy entering the SDAX is the weakest form of index lead: minimal passive demand, thin book, and a spread that would eat the planned R before the thesis is tested.",
+      "evidence": [
+        {
+          "claim": "adesso joins the SDAX effective December 21, 2026.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.netz-trends.de/mdax-befesa-suss-microtec-dezember-2026/ (via WebSearch)",
+          "published_at": "2026-12-04",
+          "accessed_at": "2026-12-06T21:36:00Z"
+        },
+        {
+          "claim": "No adesso reporting calendar or dated market-data row was obtainable; the ticker is absent from both the snapshot and the EU quote history.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv; data/eu_quote_history.csv",
+          "published_at": "2026-12-06",
+          "accessed_at": "2026-12-06T21:35:33Z"
+        }
+      ]
+    },
+    {
+      "ticker": "EKT.DE",
+      "company": "Energiekontor AG",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "No tradeable thesis. The SDAX deletion effective 2026-12-21 is a short-side flow idea the account cannot express, the only reporting date found (Q3 on 2026-11-11) has already passed, the index date is secondary_only, and no dated market data exists for EKT.DE in the repository.",
+      "red_team_argument": "Index deletion of a small renewables developer is a consequence of past weakness, not a forward edge, and buying the deleted name on a 'forced-selling exhaustion' story is exactly the 'it is down a lot' non-setup SETUPS.md rules out.",
+      "evidence": [
+        {
+          "claim": "Energiekontor and Medios leave the SDAX effective December 21, 2026.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.netz-trends.de/mdax-befesa-suss-microtec-dezember-2026/ (via WebSearch)",
+          "published_at": "2026-12-04",
+          "accessed_at": "2026-12-06T21:36:00Z"
+        },
+        {
+          "claim": "The only Energiekontor reporting date found in this run is a Q3 2026 release on 2026-11-11, before the discovery window.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.marketscreener.com/quote/stock/ENERGIEKONTOR-AG-435840/calendar/ (via WebSearch)",
+          "published_at": "2026-11-11",
+          "accessed_at": "2026-12-06T21:38:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "AFX.DE",
+      "company": "Carl Zeiss Meditec AG",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Binary event in four days, no setup, and an unopened date. The FY2026 annual report is reported for 2026-12-10 by the issuer financial calendar, but zeiss.com could not be opened from this session, so the date is secondary_only and cannot support Actionable classification. Repository market data (XETRA close EUR 32.16 on 2026-12-05) shows roughly EUR 3.94m average daily turnover over the last 20 sessions on the accumulated yahoo feed, below the ETORO_TRADEABILITY.md non-US preferred floor of USD 5m and inside the conditional band only. No breakout, retest, structure-based stop, first target or 1.5R exists, and a report four sessions out leaves no room for a pre-event trigger under the default exit_before_catalyst policy.",
+      "red_team_argument": "This is the TUI1.DE mistake with a different ticker: a dated earnings event is not a setup, and the only way to make it actionable this week would be to invent a level off a four-day-old range. The honest answer is that the event arrives before any structure can form.",
+      "evidence": [
+        {
+          "claim": "The issuer financial calendar lists the Annual Report 2026 on 10 December 2026 and the next quarterly report on 11 February 2027.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.marketscreener.com/quote/stock/CARL-ZEISS-MEDITEC-AG-435842/calendar/ (via WebSearch; zeiss.com investor-relations calendar could not be opened)",
+          "published_at": "2026-12-05",
+          "accessed_at": "2026-12-06T21:37:00Z"
+        },
+        {
+          "claim": "XETRA close EUR 32.16 on 2026-12-05 with 108,433 shares traded; 20-session average turnover approximately EUR 3.94m on the accumulated feed.",
+          "source_type": "market_data",
+          "location": "data/eu_quote_history.csv (rows 2026-11-10 to 2026-12-05, source yahoo via scanner/eu accumulation)",
+          "published_at": "2026-12-05",
+          "accessed_at": "2026-12-06T21:39:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "S",
+      "company": "SentinelOne, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine+scanner_seed",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "The move has already happened and the post-earnings-drift setup is not yet formed. The fiscal Q3 2027 report was published 2026-12-03 and the shares closed 2026-12-04 at USD 31.89, up about 20.0% on the day at a new 52-week high; the repository snapshot row (2026-12-05T00:20 CET) shows USD 31.90, 15.33% five-day extension, RSI14 76.0, 27.1% above the EMA20 and 33.3% above the EMA50. SETUPS.md requires entry after a consolidation forms, above the consolidation high; no consolidation exists after one session, so any trigger written this week would be a chase. Independently: the issuer release and the SEC exhibit could not be opened (investors.sentinelone.com and sec.gov both blocked), so the beat, raised guidance and USD 300m buyback are secondary_only; market cap of roughly USD 11.1-11.2bn places it in the ETORO_TRADEABILITY.md larger-cap exception bucket, which requires the setup to be clearly the best available and it is not; and eToro availability could not be verified.",
+      "red_team_argument": "Strongest rejection: this is early anticipation of a drift disguised as confirmation. A +20% single-session gap to a 52-week high with RSI 76 and the price 27% over its EMA20 is the chase SETUPS.md names explicitly, and the journal already has HOOD and CELH as paid lessons in buying a news-reactive move on scanner strength. A stop under the gap-day low is roughly 17% away, which no EUR 150 fixed-size position can carry at a sane R.",
+      "evidence": [
+        {
+          "claim": "SentinelOne reported fiscal Q3 2027 on 2026-12-03: revenue +22% to USD 314.7m, ARR +21% to USD 1,276.1m, record non-GAAP operating margin 14.4%, raised FY2027 outlook and a USD 300m buyback authorization.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.stocktitan.net/news/S/sentinel-one-announces-third-quarter-fiscal-year-2027-financial-w1mv74oo1pl1.html and https://www.mexc.com/learn/article/why-sentinelone-s-stock-up-q3-fy2027-earnings-guidance-buyback (via WebSearch; issuer IR page and the SEC exhibit could not be opened)",
+          "published_at": "2026-12-03",
+          "accessed_at": "2026-12-06T21:33:00Z"
+        },
+        {
+          "claim": "Close USD 31.89 on 2026-12-04, up about 19.98%, intraday 52-week high near USD 32.30; implied market cap approximately USD 11.1-11.2bn.",
+          "source_type": "reputable_secondary",
+          "location": "https://stockanalysis.com/stocks/s/ and https://www.fool.com/investing/2026/12/04/here-is-why-sentinelone-stock-surged-on-friday/ (via WebSearch)",
+          "published_at": "2026-12-04",
+          "accessed_at": "2026-12-06T21:37:00Z"
+        },
+        {
+          "claim": "Snapshot row as_of 2026-12-05T00:20:01+0100: price 31.90, change +20.11%, relative volume 2.18x, average dollar volume USD 29.1m, above 20-day and 50-day highs, 5-day extension 15.33%, RSI14 76.01, EMA20 distance +27.12%, EMA50 distance +33.34%, regime mixed; scanner warning 'already extended intraday/day move 20.11%'.",
+          "source_type": "market_data",
+          "location": "data/research_snapshot.csv (archived research/snapshots/research_snapshot-2026-12-06.csv, sha256 85afbb943284cb3f28c858e186a459de33275c0400ce09d7e35028df59f8e6ca)",
+          "published_at": "2026-12-05",
+          "accessed_at": "2026-12-06T21:35:33Z"
+        }
+      ]
+    },
+    {
+      "ticker": "SMMT",
+      "company": "Summit Therapeutics Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine+scanner_seed",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Completed event, no verified forward catalyst, unusable price picture. The HARMONi-3 squamous-cohort readout was published 2026-11-30 and the shares roughly doubled on it; no dated issuer or FDA event inside the 42-day discovery window could be identified, and the secondary price record is self-contradictory (USD 20.41 reported for the November 30 close against USD 29.05 quoted on December 5), while the repository snapshot row stands at USD 25.90 as of 2026-12-02. Primary sources (issuer IR, FDA) could not be opened, so nothing is verified. A name whose price cannot be stated to within 40% cannot carry a stop.",
+      "red_team_argument": "The thesis is a two-session news move in a binary biotech that was handed an FDA rejection for the same molecule on November 15; there is no overall-survival data and serious treatment-related adverse events ran 30.6% versus 23.1%. Buying it now is the VERA pattern (two stop-outs in the journal) with worse information.",
+      "evidence": [
+        {
+          "claim": "Ivonescimab plus chemotherapy beat pembrolizumab plus chemotherapy on progression-free survival in the HARMONi-3 squamous cohort, released 2026-11-30; shares rose sharply (reported variously as +92% to a USD 20.41 close and as a 60% higher open). No overall-survival data accompanied the readout; serious treatment-related adverse events were 30.6% versus 23.1%.",
+          "source_type": "reputable_secondary",
+          "location": "https://247wallst.com/investing/2026/12/01/summit-therapeutics-stock-nearly-doubled-after-its-drug-beat-keytruda/ and https://simplywall.st/stocks/us/pharmaceuticals-biotech/nasdaq-smmt/summit-therapeutics/news/summit-therapeutics-smmt-posts-phase-iii-win-is-the-stock-no (via WebSearch)",
+          "published_at": "2026-12-01",
+          "accessed_at": "2026-12-06T21:36:00Z"
+        },
+        {
+          "claim": "Snapshot row as_of 2026-12-02T17:04:40+0100: price 25.90, change +10.40%, relative volume 3.36x, average dollar volume USD 14.4m, above 20-day and 50-day highs, 5-day extension 8.78%, RSI14 76.88, EMA20 distance +67.06%, EMA50 distance +69.91%.",
+          "source_type": "market_data",
+          "location": "data/research_snapshot.csv (archived research/snapshots/research_snapshot-2026-12-06.csv)",
+          "published_at": "2026-12-02",
+          "accessed_at": "2026-12-06T21:35:33Z"
+        },
+        {
+          "claim": "Average dollar volume of USD 14.4m sits in the ETORO_TRADEABILITY.md conditional band (USD 10-25m) for US-listed names, not the preferred USD 25m floor.",
+          "source_type": "repository",
+          "location": "ETORO_TRADEABILITY.md; data/research_snapshot.csv",
+          "published_at": "2026-12-06",
+          "accessed_at": "2026-12-06T21:34:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "CORT",
+      "company": "Corcept Therapeutics Incorporated",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Aggregator-only date for a binary event. The relacorilant PDUFA target of 2026-12-17 (11 days) comes from third-party PDUFA calendars; neither the issuer release nor an FDA page could be opened from this session, so the date is secondary_only and cannot support Actionable classification. No dated structured market-data row exists in the repository. RISK_RULES.md caps a planned hold through a binary decision at EUR 75 with an explicit exit_before_catalyst = no, and no structure-based pre-event trigger was identified.",
+      "red_team_argument": "An approval that the market has had years to price is the worst kind of event trade, and a normal stop cannot protect against the overnight gap either way. The journal's two VERA PDUFA attempts both lost before the date arrived.",
+      "evidence": [
+        {
+          "claim": "Third-party FDA calendars list a 2026-12-17 PDUFA target date for Corcept's relacorilant in Cushing's syndrome, with several calendars agreeing on the date.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.pdufa.bio/calendar and https://catalystalert.io/pdufa/december-2026 (via WebSearch; issuer and FDA pages could not be opened)",
+          "published_at": "2026-12-05",
+          "accessed_at": "2026-12-06T21:37:00Z"
+        },
+        {
+          "claim": "Holding through an FDA decision requires an explicit exit_before_catalyst = no and a position value of EUR 75 or less.",
+          "source_type": "repository",
+          "location": "RISK_RULES.md",
+          "published_at": "2026-12-06",
+          "accessed_at": "2026-12-06T21:34:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "MLYS",
+      "company": "Mineralys Therapeutics, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Aggregator-only date for a binary event. The lorundrostat PDUFA target of 2026-12-22 (16 days) appears on one third-party calendar only, no primary source could be opened, and no dated market-data row exists in the repository. Single-asset commercial-stage-pending biotech with financing and dilution risk that could not be checked because filings hosts are blocked.",
+      "red_team_argument": "A single-product hypertension approval in a crowded category is both a binary gap and a likely 'approval then offering' sequence; without access to filings the dilution risk cannot even be measured, which by itself forbids a proposal.",
+      "evidence": [
+        {
+          "claim": "A third-party FDA calendar lists a 2026-12-22 PDUFA target date for Mineralys' lorundrostat in hypertension.",
+          "source_type": "reputable_secondary",
+          "location": "https://biotechsign.com/calendar (via WebSearch)",
+          "published_at": "2026-12-05",
+          "accessed_at": "2026-12-06T21:37:00Z"
+        },
+        {
+          "claim": "Verification requires checking financing, dilution, offerings and lockups; no filings host was reachable in this run.",
+          "source_type": "repository",
+          "location": "research_method/verification.md",
+          "published_at": "2026-12-06",
+          "accessed_at": "2026-12-06T21:32:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "PRAX",
+      "company": "Praxis Precision Medicines, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Contested date, unverified. One source puts a 2026-12-27 PDUFA target on Praxis' relutrigine, while other calendars assign that same date to unrelated products, so the date status is unverified rather than secondary_only. No primary source could be opened and no dated market-data row exists in the repository. An unverified date 21 days out cannot enter the Actionable shortlist.",
+      "red_team_argument": "When aggregators disagree about which company owns a date, the lead is noise. Acting on it would be the exact failure mode RESEARCH_BRIEF.md's source policy exists to prevent.",
+      "evidence": [
+        {
+          "claim": "A 2026-12-27 PDUFA target is attributed to Praxis' relutrigine for SCN2A/SCN8A developmental and epileptic encephalopathies, but other calendars assign December 27 to different products, so the slot is contested.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.newswire.ca/news-releases/a-run-of-fda-target-dates-fills-the-biotech-calendar-from-late-november-to-year-end-884182862.html (via WebSearch)",
+          "published_at": "2026-12-05",
+          "accessed_at": "2026-12-06T21:37:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "ABM",
+      "company": "ABM Industries Incorporated",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "No exact date and no setup. One aggregator places fiscal Q4 2026 results in the December 14-18 week with a market cap near USD 3.2bn, but no day is given and the issuer page could not be opened, so the date is unverified. No dated structured market-data row exists in the repository, eToro availability is unverified, and no price structure was established.",
+      "red_team_argument": "A facility-services compounder reporting an unspecified day inside the decision window is a date-risk trade: the print could land the session after an entry triggers, which is the opposite of the default exit-before-catalyst policy.",
+      "evidence": [
+        {
+          "claim": "ABM Industries is listed in the December 14-18, 2026 earnings week with a market capitalization of about USD 3.2bn; no specific day is given.",
+          "source_type": "reputable_secondary",
+          "location": "https://getbreakaway.com/earnings/2026-12 (via WebSearch)",
+          "published_at": "2026-12-05",
+          "accessed_at": "2026-12-06T21:33:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "TUI1.DE",
+      "company": "TUI AG",
+      "classification": "REJECT",
+      "source_tag": "prior_report",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Terminal object, deliberately not reopened. REC-TUI1-2026-1101 was marked expired on 2026-11-22 after its monitoring phase ended without a setup. The FY2026 results it was watched for fall on 2026-12-09 (3 days), i.e. inside the decision window, but no genuinely new evidence and no complete structure-based setup exists, and the issuer page could not be opened this run to re-verify anything. Reopening it now would be sunk-cost continuation, not research.",
+      "red_team_argument": "The strongest argument for reopening is that the catalyst is finally imminent; that is precisely the trap the 2026-11-22 review named when it expired the watch. Imminence is not a setup, and a post-results thesis requires post-results evidence.",
+      "evidence": [
+        {
+          "claim": "REC-TUI1-2026-1101 is recorded as expired with action remove as of 2026-11-22T17:59:26Z, reference price EUR 6.86, catalyst date 2026-12-09, with the removal condition stating that a new post-results thesis requires new evidence.",
+          "source_type": "repository",
+          "location": "data/recommendations.csv; data/recommendation_reviews.csv (REV-2026-11-22-TUI1-004); research/candidates-2026-11-22.md",
+          "published_at": "2026-11-22",
+          "accessed_at": "2026-12-06T21:34:00Z"
+        }
+      ]
+    }
+  ]
+}
