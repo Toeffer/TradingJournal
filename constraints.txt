@@ -1,0 +1,8 @@
+# Shared Python 3.11/3.12 direct constraints. CI resolves supported transitive wheels.
+exchange-calendars==4.13.2
+jsonschema==4.26.0
+filelock==3.32.5
+tzdata==2026.3
+pytest==8.4.2
+ruff==0.16.6
+setuptools>=75,<83

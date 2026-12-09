@@ -1,10 +1,15 @@
 # TradingJournal
 
-A private trading journal for recording trades, reviewing decisions, and measuring
+A personal trading journal for recording trades, reviewing decisions, and measuring
 whether process quality improves over time.
 
 This repository measures and prepares; it never places orders and is not financial
 advice.
+
+The version 2 implementation uses the `tj` CLI. Start with [installation and workflows](docs/WORKFLOWS.md),
+[data provenance](docs/PROVIDERS.md), and [rollout and rollback](docs/ROLLOUT.md).
+Automated publication remains gated until the isolated branch validation succeeds.
+Historical ledgers and manifests retain their original contracts; the instructions below also describe that legacy format.
 
 ## Core boundaries
 
