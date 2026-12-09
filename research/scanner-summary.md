@@ -1,6 +1,6 @@
 # Scanner Signal Summary
 
-Auto-generated from `data/scanner_signals.csv` on 2026-12-08 06:44 UTC. Do not edit by hand.
+Auto-generated from `data/scanner_signals.csv` on 2026-12-09 00:38 UTC. Do not edit by hand.
 
 Not financial advice and not a trade signal. Signal prices are intraday snapshots.
 The 1/3/5/10-day columns are the primary scanner evaluation. The 21-day column is
@@ -10,9 +10,9 @@ provider-mixed samples are descriptive—not evidence of an edge.
 ## Coverage
 
 - Signals recorded: 48
-- With 1-day outcome: 47
+- With 1-day outcome: 48
 - With 10-day outcome: 46
-- With 21-day context outcome: 45
+- With 21-day context outcome: 46
 
 ## Outcomes by score bucket
 
@@ -23,11 +23,11 @@ provider-mixed samples are descriptive—not evidence of an edge.
 |  |  | 5d | primary | 8 | -1.78% | -2.61% | 25% | +3.81% | -4.50% |
 |  |  | 10d | primary | 8 | +0.60% | -0.83% | 50% | +11.67% | -5.50% |
 |  |  | 21d | context | 8 | -7.39% | -6.86% | 25% | +9.44% | -28.21% |
-| 60-69 | 30 | 1d | primary | 29 | -0.06% | -0.02% | 48% | +9.96% | -13.15% |
+| 60-69 | 30 | 1d | primary | 30 | +0.12% | +0.09% | 50% | +9.96% | -13.15% |
 |  |  | 3d | primary | 29 | -1.20% | -0.41% | 45% | +10.08% | -11.18% |
 |  |  | 5d | primary | 28 | -2.09% | -1.58% | 39% | +11.41% | -19.94% |
 |  |  | 10d | primary | 28 | -3.69% | -3.75% | 36% | +20.29% | -23.49% |
-|  |  | 21d | context | 27 | -5.47% | -6.19% | 30% | +45.47% | -53.37% |
+|  |  | 21d | context | 28 | -5.99% | -7.19% | 29% | +45.47% | -53.37% |
 | 70-79 | 8 | 1d | primary | 8 | +1.32% | -0.32% | 50% | +14.72% | -3.97% |
 |  |  | 3d | primary | 8 | -2.10% | -1.87% | 38% | +5.92% | -9.11% |
 |  |  | 5d | primary | 8 | -3.43% | -2.03% | 38% | +4.01% | -12.31% |
@@ -43,11 +43,11 @@ provider-mixed samples are descriptive—not evidence of an edge.
 
 | Group | Signals | Horizon | Role | Filled | Avg | Median | Hit rate | Best | Worst |
 |---|---:|---|---|---:|---:|---:|---:|---:|---:|
-| alpaca | 29 | 1d | primary | 28 | +0.84% | -0.02% | 46% | +14.72% | -10.86% |
+| alpaca | 29 | 1d | primary | 29 | +1.00% | -0.02% | 48% | +14.72% | -10.86% |
 |  |  | 3d | primary | 28 | -0.95% | +0.07% | 50% | +10.08% | -11.18% |
 |  |  | 5d | primary | 27 | -3.09% | -2.53% | 30% | +11.41% | -19.94% |
 |  |  | 10d | primary | 27 | -4.36% | -5.25% | 33% | +20.29% | -23.49% |
-|  |  | 21d | context | 26 | -7.62% | -9.86% | 31% | +45.47% | -53.37% |
+|  |  | 21d | context | 27 | -8.07% | -10.76% | 30% | +45.47% | -53.37% |
 | alpaca+finviz_manual | 7 | 1d | primary | 7 | -2.14% | +0.31% | 57% | +3.38% | -13.15% |
 |  |  | 3d | primary | 7 | -5.38% | -2.71% | 14% | +0.33% | -17.37% |
 |  |  | 5d | primary | 7 | -5.20% | -4.50% | 14% | +2.72% | -12.54% |
@@ -68,19 +68,19 @@ provider-mixed samples are descriptive—not evidence of an edge.
 |  |  | 5d | primary | 12 | +0.53% | +0.13% | 58% | +5.44% | -2.66% |
 |  |  | 10d | primary | 12 | -0.53% | -2.00% | 42% | +10.43% | -7.38% |
 |  |  | 21d | context | 12 | -4.66% | -5.13% | 33% | +13.94% | -16.61% |
-| US | 36 | 1d | primary | 35 | +0.24% | -0.02% | 49% | +14.72% | -13.15% |
+| US | 36 | 1d | primary | 36 | +0.39% | +0.09% | 50% | +14.72% | -13.15% |
 |  |  | 3d | primary | 35 | -1.84% | -1.34% | 43% | +10.08% | -17.37% |
 |  |  | 5d | primary | 34 | -3.52% | -3.88% | 26% | +11.41% | -19.94% |
 |  |  | 10d | primary | 34 | -4.48% | -5.38% | 35% | +20.29% | -23.49% |
-|  |  | 21d | context | 33 | -7.85% | -10.76% | 27% | +45.47% | -53.37% |
+|  |  | 21d | context | 34 | -8.20% | -11.09% | 26% | +45.47% | -53.37% |
 
 ## Runner board
 
 | Date | Ticker | Market | Score | Signal price | Day move | 1d | 5d | 10d | 21d context |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-05 | S | US | 60 | 31.9000 | +20.11% | — | — | — | — |
+| 2026-12-05 | S | US | 60 | 31.9000 | +20.11% | +5.58% | — | — | — |
 | 2026-12-02 | SMMT | US | 60 | 25.9000 | +10.40% | +9.02% | — | — | — |
-| 2026-11-06 | GRAB | US | 66 | 3.4700 | +3.58% | -0.86% | -6.48% | -20.75% | — |
+| 2026-11-06 | GRAB | US | 66 | 3.4700 | +3.58% | -0.86% | -6.48% | -20.75% | -19.88% |
 | 2026-11-05 | ARRY | US | 60 | 5.3200 | +14.16% | +9.96% | -9.96% | -21.24% | -19.45% |
 | 2026-10-28 | SOFI | US | 69 | 16.4050 | +13.45% | +7.35% | +6.00% | -0.88% | -18.47% |
 | 2026-10-07 | MRVL | US | 60 | 286.5000 | +5.63% | -4.11% | -14.32% | -14.60% | -53.37% |
