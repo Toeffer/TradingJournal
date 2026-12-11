@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-10T08:48:37.749058+00:00",
+  "generated_at": "2026-12-11T07:16:47.280354+00:00",
   "research_snapshot_lookback_days": 7,
   "row_count": 1,
   "schema_version": 2,
-  "sha256": "0ad19c3d8bc18d5ee422a36d5a9bf84ab671d7125a142f0d799e2584230cc289",
+  "sha256": "84772939b692b68e0423e63d69e3d4ade70f6ba0ade6be8c710264af1b2f06cb",
   "source_files": [
     "data/scanner_signals.csv",
     "data/market_regime.csv",
