@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-13",
+  "generated_at": "2026-12-13T21:41:07Z",
+  "model": "Claude Opus 5 (Claude Code cloud session)",
+  "research_mode": "continuity-first weekly research and decision review; separate skeptical red-team pass",
+  "repository_commit": "a354f7c1fee7c74f526e2bb9a43a48ec5040cbc6",
+  "method": "catalyst-first",
+  "enabled_sources": [
+    "repository: data/research_snapshot.csv (0 rows)",
+    "repository: data/eu_quote_history.csv through 2026-12-12",
+    "repository: data/market_regime.csv through 2026-12-12",
+    "repository: data/scanner_signals.csv (newest row 2026-12-05)",
+    "repository: research/scans/scan-2026-12-12-1130.md",
+    "repository: research/scans/scan-eu-2026-12-12-0922.md",
+    "repository: data/recommendations.csv, data/recommendation_reviews.csv, trades.csv, data/proposals.csv",
+    "repository: prior reports research/candidates-2026-10-25.md through research/candidates-2026-11-22.md",
+    "web search (results only; no page could be fetched)",
+    "DISABLED: outbound HTTP fetch - stoxx.com, stockanalysis.com, www.tuigroup.com and www.sec.gov all failed getaddrinfo ENOTFOUND (outside this session's allowed network domains)"
+  ],
+  "input_snapshot": "data/research_snapshot.csv",
+  "input_snapshot_sha256": "564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334",
+  "source_counts": {
+    "opened": 13,
+    "primary": 0
+  },
+  "candidates": [
+    {
+      "ticker": "TUI1.DE",
+      "company": "TUI AG",
+      "classification": "REJECT",
+      "source_tag": "prior_report",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "rejection_reason": "Two independent gates. (1) Evidence: the Dec 9 FY2026 results release could not be opened (www.tuigroup.com unreachable from this session), so the 'genuine surprise or raised guidance' precondition for post-earnings-drift rests only on secondary coverage; date_status is secondary_only, which verification.md treats as Reject until verified. (2) Levels: the repository's own Dec 10 gap bar is internally impossible (open 6.884, high 7.756, low 7.238 - a low above the open), so the gap-day low that a post-earnings-drift stop must sit beneath does not exist in the data, and no defensible structure-based stop or >=1.5R could be computed. Highest-value lead for the next run; promotion requires opening the issuer release, obtaining trustworthy Dec 10-18 OHLC, and re-verifying eToro tradeability.",
+      "expectations": "FY26 underlying EBIT is reported by secondary coverage at EUR1.28bn, the upper end of the EUR1.2-1.3bn range the issuer already tightened on 2026-09-22, so the incremental news is the FY27 EBIT range (reported as EUR1.3-1.5bn) and the dividend step-up (EUR0.10 to EUR0.18). Consensus revisions were not independently established. Secondary coverage is inconsistent on prior-year comparatives (EBIT given as both EUR1.41bn and EUR1.35bn), which itself argues against treating the figures as established.",
+      "priced_in": "A single-session +9.3% repricing on roughly 4x normal volume has already occurred; the move is the market's reaction, not an unpriced edge. Entering on the second session after the gap is late by the book's own standard.",
+      "bull_case": "FY27 EBIT guidance above FY26 delivery plus an 80% dividend increase re-rates a name that spent November making lower lows; drift continues toward the November high.",
+      "bear_case": "FY26 EBIT merely landed inside guidance set in September; the FY27 commentary itself flags fuel costs, late bookings and geopolitical pressure, and the gap fills on the first weak European session.",
+      "pre_mortem": "The gap is filled early in the week, a stop placed 'just below the gap-day low' turns out to sit below a price that never traded, and the realised loss exceeds 1R on a name whose prior watch already expired at the lows.",
+      "risk_rating": "High",
+      "confidence": "Low",
+      "red_team_verdict": "REJECT",
+      "red_team_argument": "Strongest rejection: this is a +9% move already made, and the urge to find a way into it the week after the same ticker's watch expired is sunk-research bias, not new evidence. Buying day two after a gap with a stop derived from a corrupt bar manufactures attractive R rather than measuring real invalidation. It survives as a research object only because the catalyst is genuinely behind it, which is what makes it next week's first task rather than this week's trade.",
+      "evidence": [
+        {
+          "claim": "TUI1.DE closed EUR6.808 on 2026-12-09, EUR7.438 on 2026-12-10 (+9.3%) on 11,587,276 shares versus a typical 2-3m session, EUR7.246 on 2026-12-11 (partial snapshot, 404 shares) and EUR7.442 on 2026-12-12, the highest close in the recorded window; 20-row average turnover approximately EUR19.8m/day.",
+          "source_type": "market_data",
+          "location": "data/eu_quote_history.csv (repository, Yahoo-sourced self-accumulated daily history, 247 distinct days, through 2026-12-12)",
+          "published_at": "2026-12-12",
+          "accessed_at": "2026-12-13T21:30:00Z"
+        },
+        {
+          "claim": "The Dec 10 bar is internally inconsistent: open 6.8840, high 7.7560, low 7.2380, close 7.4380 - the recorded low is above the recorded open, so the gap-day low is unusable as a stop reference.",
+          "source_type": "market_data",
+          "location": "data/eu_quote_history.csv row ticker=TUI1.DE date=2026-12-10",
+          "published_at": "2026-12-12",
+          "accessed_at": "2026-12-13T21:30:00Z"
+        },
+        {
+          "claim": "Secondary coverage reports FY2026 underlying EBIT of EUR1.28bn at the upper end of guidance, revenue approximately EUR23.5bn (-3% cc), proposed dividend EUR0.18 (from EUR0.10), FY2027 underlying EBIT guidance of EUR1.3-1.5bn, and an AGM on 2027-02-09. No issuer page could be opened to confirm any of it.",
+          "source_type": "reputable_secondary",
+          "location": "Web search results summarising Investing.com and ad-hoc-news coverage of TUI's 2026-12-09 FY26 results (search result text only; www.tuigroup.com could not be fetched)",
+          "published_at": "2026-12-10",
+          "accessed_at": "2026-12-13T21:20:00Z"
+        },
+        {
+          "claim": "The prior research object REC-TUI1-2026-1101 reached terminal status 'expired' on 2026-11-22 at reference price EUR6.86, with no trigger, stop or target ever defined, and its review explicitly stated that a new post-results thesis would require new evidence.",
+          "source_type": "repository",
+          "location": "data/recommendations.csv and data/recommendation_reviews.csv (review REV-2026-11-22-TUI1-004)",
+          "published_at": "2026-11-22",
+          "accessed_at": "2026-12-13T21:05:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "BFSA.DE",
+      "company": "Befesa SA",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "rejection_reason": "special-situation requires the index mechanism and effective date verified from a primary source; the STOXX notice of 2026-12-03 could not be opened (stoxx.com unreachable), leaving the 2026-12-21 effective date secondary_only. The ticker is also absent from scanner/universe_eu.txt, so the repository holds no dated price or liquidity row for it, failing the structured-market-data requirement outright. Separately, the announcement is ten days old and index funds trade the Dec 18 close, so the inclusion flow is already public and front-run.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "Secondary reports state STOXX announced on 2026-12-03 that Befesa moves from SDAX to MDAX, replacing SUSS MicroTec, effective 2026-12-21, and note the shares are up about 48% over twelve months. No STOXX page could be fetched.",
+          "source_type": "reputable_secondary",
+          "location": "Web search results summarising finanzen.net, stock3 and ntg24 coverage of the STOXX December 2026 DAX-family review (search result text only; stoxx.com could not be fetched)",
+          "published_at": "2026-12-03",
+          "accessed_at": "2026-12-13T21:15:00Z"
+        },
+        {
+          "claim": "BFSA.DE does not appear in the EU scanner universe, so no row exists for it in data/eu_quote_history.csv and no dated price, turnover or market-cap figure is available from the repository.",
+          "source_type": "repository",
+          "location": "scanner/universe_eu.txt and data/eu_quote_history.csv",
+          "published_at": "2026-12-12",
+          "accessed_at": "2026-12-13T21:25:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "GXI.DE",
+      "company": "Gerresheimer AG",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "rejection_reason": "Same unopened STOXX notice as BFSA.DE, so the 2026-12-21 SDAX re-inclusion date is secondary_only. No repository market-data row exists (absent from the EU scanner universe). Re-admission to an index after an April removal is not a thesis; the April removal is the more informative fact, and no verified operating catalyst sits inside the 21-day window.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "Secondary reports state Gerresheimer returns to the SDAX in the December review announced 2026-12-03 and effective 2026-12-21, having been removed in April, and quote an untimestamped price near EUR33.48.",
+          "source_type": "reputable_secondary",
+          "location": "Web search results summarising finanzen.net and deraktionaer coverage of the STOXX December 2026 review (search result text only; stoxx.com could not be fetched)",
+          "published_at": "2026-12-03",
+          "accessed_at": "2026-12-13T21:15:00Z"
+        },
+        {
+          "claim": "GXI.DE is absent from scanner/universe_eu.txt, so the repository holds no dated price or liquidity row for it.",
+          "source_type": "repository",
+          "location": "scanner/universe_eu.txt and data/eu_quote_history.csv",
+          "published_at": "2026-12-12",
+          "accessed_at": "2026-12-13T21:25:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "SMHN.DE",
+      "company": "SUSS MicroTec SE",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "rejection_reason": "Index deletion (MDAX to SDAX) is the forced-selling side of the same unopened STOXX notice, so the date is secondary_only. No repository market-data row exists. A short-side expression is not established as available on the configured eToro stock account, and no long thesis is defined; ETORO_TRADEABILITY.md rejects candidates whose instrument route is unclear.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "Secondary reports state SUSS MicroTec is removed from the MDAX and moves to the SDAX in the review announced 2026-12-03, effective 2026-12-21.",
+          "source_type": "reputable_secondary",
+          "location": "Web search results summarising finanzen.net and stock3 coverage of the STOXX December 2026 review (search result text only; stoxx.com could not be fetched)",
+          "published_at": "2026-12-03",
+          "accessed_at": "2026-12-13T21:15:00Z"
+        },
+        {
+          "claim": "SMHN.DE is absent from scanner/universe_eu.txt, so no dated repository price or liquidity row exists.",
+          "source_type": "repository",
+          "location": "scanner/universe_eu.txt and data/eu_quote_history.csv",
+          "published_at": "2026-12-12",
+          "accessed_at": "2026-12-13T21:25:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "LHA.DE",
+      "company": "Deutsche Lufthansa AG",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "rejection_reason": "No verified forward catalyst inside the 21-day window: the Dec 12 move is a one-session repricing with no event attached in any source this run could open, and discovery.md rejects a lead whose only thesis is that price moved. Market cap also sits in the $10-50bn larger-cap exception bucket, which ETORO_TRADEABILITY.md allows only when the setup is clearly stronger than available core-universe candidates - not the case on day one of a move in a defensive regime. Structure would rest on the same unreliable high/low fields documented for TUI.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "LHA.DE closed EUR9.298 on 2026-12-12 on 9,774,693 shares, the highest close in the recorded window and +5.2% over five rows, with 20-row average turnover of approximately EUR30.1m/day.",
+          "source_type": "market_data",
+          "location": "data/eu_quote_history.csv (repository, through 2026-12-12)",
+          "published_at": "2026-12-12",
+          "accessed_at": "2026-12-13T21:30:00Z"
+        },
+        {
+          "claim": "The market regime recorded on 2026-12-12 is defensive: SPY 705.35 versus 50-day MA 748.96, breadth 32.1% of universe above the 20-day MA, cross-asset score -1 of +/-3.",
+          "source_type": "market_data",
+          "location": "data/market_regime.csv (repository, newest row 2026-12-12T11:30:25+0100)",
+          "published_at": "2026-12-12",
+          "accessed_at": "2026-12-13T21:10:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "HAG.DE",
+      "company": "Hensoldt AG",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "rejection_reason": "No verified catalyst inside the 21-day window. The advance is European defence sector sympathy, which red_team.md names explicitly as a disqualifier ('merely a high-beta, sector-sympathy, scanner, or thematic move'). Market cap likely sits in the larger-cap exception bucket, and the exception is not earned. Taken together with R3NK.DE it would also breach the two-positions-per-sector limit in config/risk.toml.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "HAG.DE closed EUR94.18 on 2026-12-12, +18.6% over 20 rows and within 0.4% of the window high, with 20-row average turnover of approximately EUR23.6m/day.",
+          "source_type": "market_data",
+          "location": "data/eu_quote_history.csv (repository, through 2026-12-12)",
+          "published_at": "2026-12-12",
+          "accessed_at": "2026-12-13T21:30:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "R3NK.DE",
+      "company": "Renk Group AG",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "rejection_reason": "No verified catalyst inside the 21-day window; the same European defence sector-sympathy move as HAG.DE, which red_team.md disqualifies. Only 240 days of recorded history and no primary source available this run.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "R3NK.DE closed EUR37.405 on 2026-12-12, +13.9% over 20 rows and within 1.8% of the window high, with 20-row average turnover of approximately EUR13.5m/day.",
+          "source_type": "market_data",
+          "location": "data/eu_quote_history.csv (repository, through 2026-12-12)",
+          "published_at": "2026-12-12",
+          "accessed_at": "2026-12-13T21:30:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "WOR",
+      "company": "Worthington Enterprises, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "rejection_reason": "Fiscal Q2 2027 results are indicated for 2026-12-15 by secondary earnings calendars only, and those calendars disagree with one another on that day's reporters; date_status is secondary_only. No structured market-data source for the ticker was obtainable this run (snapshot empty, newest scanner row 2026-12-05, no market-data host fetchable), which independently fails the evidence requirement. No setup, no eToro verification.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "Secondary earnings calendars indicate Worthington Enterprises reports after the close on 2026-12-15, while disagreeing on the rest of that day's reporters; no issuer page could be opened to confirm.",
+          "source_type": "reputable_secondary",
+          "location": "Web search results summarising Earnings Whispers, Kiplinger and TheStreet earnings calendars for the week of 2026-12-14 (search result text only; no issuer or calendar page could be fetched)",
+          "published_at": "2026-12-13",
+          "accessed_at": "2026-12-13T21:12:00Z"
+        },
+        {
+          "claim": "No current structured market-data row exists for any US ticker this run: data/research_snapshot.csv holds 0 rows and the newest data/scanner_signals.csv row is dated 2026-12-05, outside the 7-day lookback.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv, data/research_snapshot.meta.json and data/scanner_signals.csv",
+          "published_at": "2026-12-13",
+          "accessed_at": "2026-12-13T21:35:33Z"
+        }
+      ]
+    },
+    {
+      "ticker": "WGO",
+      "company": "Winnebago Industries, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "rejection_reason": "Results indicated for 2026-12-18 by the same secondary earnings calendars; date_status secondary_only, no obtainable structured market data, no setup, no eToro verification.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "Secondary earnings calendars list WGO among pre-open reporters on 2026-12-18; no issuer page could be opened to confirm.",
+          "source_type": "reputable_secondary",
+          "location": "Web search results summarising the Earnings Whispers weekly calendar for 2026-12-14 to 2026-12-18 (search result text only)",
+          "published_at": "2026-12-13",
+          "accessed_at": "2026-12-13T21:12:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "MLYS",
+      "company": "Mineralys Therapeutics, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "rejection_reason": "The lorundrostat PDUFA target of 2026-12-22 is aggregator- and press-release-sourced; the 8-K and IR release surfaced in search but could not be opened (www.sec.gov and ir.mineralystx.com unreachable), so date_status is secondary_only. No structured market data obtainable. Independently, this book has already tested pre-PDUFA anticipation twice on VERA (trades 2026-0005 and 2026-0018), losing roughly 1R each time, the second at full EUR150 rather than the EUR75 binary half-size RISK_RULES.md requires; nothing verified is different now.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "Secondary sources and aggregator calendars state the FDA accepted the lorundrostat NDA for adult hypertension with a PDUFA target action date of 2026-12-22; the underlying 8-K and IR release could not be fetched.",
+          "source_type": "reputable_secondary",
+          "location": "Web search results referencing Mineralys IR releases, SEC Form 8-K exhibits and the dansfera/pdufa.bio calendars (search result text only; www.sec.gov returned getaddrinfo ENOTFOUND)",
+          "published_at": "2026-11-10",
+          "accessed_at": "2026-12-13T21:18:00Z"
+        },
+        {
+          "claim": "The journal already records two closed pre-PDUFA anticipation attempts on VERA around the 2026-07-07 atacicept decision - trade 2026-0005 (-1.1R region, stopped out 2026-06-30) and trade 2026-0018 (-1.00R, stopped out 2026-07-07 at full EUR150 size against the EUR75 binary rule).",
+          "source_type": "repository",
+          "location": "trades.csv rows 2026-0005 and 2026-0018",
+          "published_at": "2026-07-07",
+          "accessed_at": "2026-12-13T21:05:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "PRAX",
+      "company": "Praxis Precision Medicines, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "rejection_reason": "The relutrigine PDUFA target of 2026-12-27 is aggregator-sourced and could not be confirmed from an opened primary source; date_status secondary_only. The second date (ulixacaltamide, indicated 2027-01-29) falls at day 47, outside the 42-day discovery horizon. No structured market data obtainable, and binary-event policy would require half size with exit_before_catalyst.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "Aggregator PDUFA calendars list relutrigine (SCN2A/SCN8A DEE) with a 2026-12-27 target date and ulixacaltamide (essential tremor) with a 2027-01-29 target date, both attributed to company statements; no company page could be fetched.",
+          "source_type": "reputable_secondary",
+          "location": "Web search results summarising the pdufa.bio, PharmaWire and BiotechSign PDUFA calendars (search result text only)",
+          "published_at": "2026-12-13",
+          "accessed_at": "2026-12-13T21:18:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "COGT",
+      "company": "Cogent Biosciences, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "rejection_reason": "Catalyst removed rather than merely unverified: on 2026-12-07 the company stated the FDA will require a REMS with Elements to Assure Safe Use for any bezuclastinib approval in NonAdvSM and that the 2026-12-30 PDUFA target date is expected to be extended; the shares fell about 30% after hours. The event this lead existed for no longer falls inside the decision window, and stale aggregator calendars still showing 2026-12-30 are exactly the kind of lead verification.md requires to be checked for having moved.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "On 2026-12-07 Cogent Biosciences announced that the FDA will require a REMS for bezuclastinib in NonAdvSM and that the 2026-12-30 PDUFA target action date is expected to be extended; the stock fell roughly 30% after hours. Other bezuclastinib dates cited are 2026-11-30 (GIST) and 2027-06-29 (AdvSM).",
+          "source_type": "reputable_secondary",
+          "location": "Web search results summarising the 2026-12-07 GlobeNewswire release and Seeking Alpha / HCPLive / QuiverQuant coverage (search result text only; neither globenewswire.com nor www.sec.gov could be fetched)",
+          "published_at": "2026-12-07",
+          "accessed_at": "2026-12-13T21:18:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "DYNE",
+      "company": "Dyne Therapeutics, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "rejection_reason": "The only lead whose horizon fits the Early Watch band - the DYNE-251 PDUFA is indicated for 2027-01-21, day 39 of the 22-42 window - and it fails purely on evidence: the date is aggregator-sourced with no opened primary source, so date_status is secondary_only, and verification.md permits only 'verified' into Early Watch. No structured market data obtainable either. Worth re-running first among the US names once primary sources can be opened.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "Aggregator PDUFA calendars list Dyne's zelecimentrostudirsen / DYNE-251 for Duchenne muscular dystrophy (exon 51) with a 2027-01-21 target action date, attributed to PharmaWire; no company or FDA page could be fetched.",
+          "source_type": "reputable_secondary",
+          "location": "Web search results summarising the PharmaWire and pdufa.bio FDA calendars (search result text only)",
+          "published_at": "2026-12-13",
+          "accessed_at": "2026-12-13T21:18:00Z"
+        }
+      ]
+    }
+  ]
+}
