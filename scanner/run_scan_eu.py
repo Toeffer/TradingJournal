@@ -388,7 +388,7 @@ def write_eu_report(
     return report_path
 
 
-def main() -> int:
+def legacy_main() -> int:
     config = load_config()
     now = datetime.now(BERLIN)
     timestamp = now.strftime("%Y-%m-%dT%H:%M:%S%z")
@@ -470,6 +470,11 @@ def main() -> int:
     print(f"Wrote report: {report}")
     print(f"Recorded candidates: {len(recorded)}")
     return 0
+
+
+def main() -> int:
+    from trading_journal.compat import collect_main
+    return collect_main(REPO_ROOT, "EU", legacy_main)
 
 
 if __name__ == "__main__":
