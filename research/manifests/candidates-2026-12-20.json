@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-20",
+  "generated_at": "2026-12-20T21:40:43Z",
+  "model": "Claude Opus 5 (Claude Code cloud session)",
+  "research_mode": "continuity-first; catalyst-first; separate skeptical red-team pass. VERIFICATION GATE FAILED: session egress permitted GitHub only, every issuer/regulator/exchange/market-data host was refused with HTTP 403, and the Quartr primary-source MCP server required re-authentication. Zero external sources could be opened, so no candidate may hold date_status=verified and all 12 leads are recorded as REJECT rather than promoted on search summaries.",
+  "repository_commit": "56f26f517cad81ea9c2936aca13641a8d91eea24",
+  "method": "catalyst-first",
+  "enabled_sources": [
+    "repository canonical snapshot, recommendation registry, review ledger, decision archives, trades and scanner reports (read locally)",
+    "web search result summaries (lead generation only; no page could be opened)",
+    "BLOCKED: issuer IR, regulator, exchange and index notices (HTTP 403 at session egress proxy)",
+    "BLOCKED: structured market-data providers (HTTP 403 at session egress proxy)",
+    "BLOCKED: eToro broker verification (HTTP 403 at session egress proxy)",
+    "UNAVAILABLE: Quartr primary-source MCP server (authentication expired, server disconnected)"
+  ],
+  "input_snapshot": "data/research_snapshot.csv",
+  "input_snapshot_sha256": "564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334",
+  "source_counts": {
+    "opened": 0,
+    "primary": 0
+  },
+  "candidates": [
+    {
+      "ticker": "BFSA.DE",
+      "company": "Befesa SA",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "December index-review change is reported effective 2026-12-21, one trading session away, but no index notice could be opened (stoxx.com and live.deutsche-boerse.com both refused, HTTP 403), so date_status is secondary_only and the Actionable/Early Watch gate is closed. Independently: eToro availability unverifiable, no dated market cap or ADV obtainable, and the empty snapshot leaves no structure for any setup. The change has also been public since 2026-12-03, so the dated index flow is not an unpriced edge. Only price point surfaced was a secondary EUR39.90 close for 2026-12-03.",
+      "red_team_argument": "Promotion has been public for 17 days, so index-tracker demand is already arbitraged; an effective date one session out leaves no room for a setup to form, and index membership is not itself a thesis. Pre-mortem: buying the rebalance print and holding the post-rebalance give-back.",
+      "evidence": [
+        {
+          "claim": "STOXX December review of the DAX blue-chip indices, announced 2026-12-03, is reported to take effect 2026-12-21: Befesa added to MDAX, SUSS MicroTec deleted; Gerresheimer and adesso added to SDAX. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://stoxx.com/stoxx-announces-scheduled-adjustments-to-dax-blue-chip-indices-dec-3-2026/",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Deutsche Boerse newsroom is reported to confirm Befesa's MDAX promotion and SUSS MicroTec's move to the SDAX effective 2026-12-21. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://live.deutsche-boerse.com/nachrichten/auswahlindizes-befesa-steigt-in-den-mdax-auf",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Canonical research snapshot regenerated with --archive at 2026-12-20T21:35:47Z contains 0 rows, so no 20-day high, retest level, moving-average distance or stop basis exists for any candidate.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "eToro tradeability could not be verified for any candidate: www.etoro.com was refused by the session egress proxy with HTTP 403. ETORO_TRADEABILITY.md treats unverifiable broker availability as a hard rejection.",
+          "source_type": "other",
+          "location": "www.etoro.com (refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "No dated structured market data (price, market cap, 20-day average dollar volume) could be obtained: stockanalysis.com, finance.yahoo.com, query1.finance.yahoo.com, stooq.com and data.alpaca.markets were all refused by the session egress proxy with HTTP 403.",
+          "source_type": "other",
+          "location": "stockanalysis.com / finance.yahoo.com / stooq.com / data.alpaca.markets (all refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Market regime 2026-12-19 is 'mixed': SPY 727.31 below the 50-day MA 742.03, breadth 77.4%, cross-asset score 1.",
+          "source_type": "repository",
+          "location": "data/market_regime.csv",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "data/scanner_signals.csv holds 0 observations inside the 7-day lookback; US and EU scanner runs 2026-12-15 through 2026-12-19 recorded zero candidates at or above score 60.",
+          "source_type": "repository",
+          "location": "data/scanner_signals.csv; research/scans/scan-2026-12-19-0040.md; research/scans/scan-eu-2026-12-17-0013.md",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        }
+      ]
+    },
+    {
+      "ticker": "SMHN.DE",
+      "company": "SUSS MicroTec SE",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "December index-review change is reported effective 2026-12-21, one trading session away, but no index notice could be opened (stoxx.com and live.deutsche-boerse.com both refused, HTTP 403), so date_status is secondary_only and the Actionable/Early Watch gate is closed. Independently: eToro availability unverifiable, no dated market cap or ADV obtainable, and the empty snapshot leaves no structure for any setup. The change has also been public since 2026-12-03, so the dated index flow is not an unpriced edge. The only market-cap figure surfaced (about EUR1.87bn) comes from a June 2026 announcement page and is stale.",
+      "red_team_argument": "Forced index selling on a dated, long-public schedule removes the easy side, and a relegation is a weak long thesis on its own. Pre-mortem: catching the relegation dip before the de-rating finishes.",
+      "evidence": [
+        {
+          "claim": "STOXX December review of the DAX blue-chip indices, announced 2026-12-03, is reported to take effect 2026-12-21: Befesa added to MDAX, SUSS MicroTec deleted; Gerresheimer and adesso added to SDAX. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://stoxx.com/stoxx-announces-scheduled-adjustments-to-dax-blue-chip-indices-dec-3-2026/",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Deutsche Boerse newsroom is reported to confirm Befesa's MDAX promotion and SUSS MicroTec's move to the SDAX effective 2026-12-21. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://live.deutsche-boerse.com/nachrichten/auswahlindizes-befesa-steigt-in-den-mdax-auf",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Canonical research snapshot regenerated with --archive at 2026-12-20T21:35:47Z contains 0 rows, so no 20-day high, retest level, moving-average distance or stop basis exists for any candidate.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "eToro tradeability could not be verified for any candidate: www.etoro.com was refused by the session egress proxy with HTTP 403. ETORO_TRADEABILITY.md treats unverifiable broker availability as a hard rejection.",
+          "source_type": "other",
+          "location": "www.etoro.com (refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "No dated structured market data (price, market cap, 20-day average dollar volume) could be obtained: stockanalysis.com, finance.yahoo.com, query1.finance.yahoo.com, stooq.com and data.alpaca.markets were all refused by the session egress proxy with HTTP 403.",
+          "source_type": "other",
+          "location": "stockanalysis.com / finance.yahoo.com / stooq.com / data.alpaca.markets (all refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        }
+      ]
+    },
+    {
+      "ticker": "GXI.DE",
+      "company": "Gerresheimer AG",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "December index-review change is reported effective 2026-12-21, one trading session away, but no index notice could be opened (stoxx.com and live.deutsche-boerse.com both refused, HTTP 403), so date_status is secondary_only and the Actionable/Early Watch gate is closed. Independently: eToro availability unverifiable, no dated market cap or ADV obtainable, and the empty snapshot leaves no structure for any setup. The change has also been public since 2026-12-03, so the dated index flow is not an unpriced edge.",
+      "red_team_argument": "The SDAX addition follows a long de-rating; an index technical does not repair an operating thesis this run could not examine. Pre-mortem: index flow fades and the downtrend reasserts.",
+      "evidence": [
+        {
+          "claim": "STOXX December review of the DAX blue-chip indices, announced 2026-12-03, is reported to take effect 2026-12-21: Befesa added to MDAX, SUSS MicroTec deleted; Gerresheimer and adesso added to SDAX. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://stoxx.com/stoxx-announces-scheduled-adjustments-to-dax-blue-chip-indices-dec-3-2026/",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Deutsche Boerse newsroom is reported to confirm Befesa's MDAX promotion and SUSS MicroTec's move to the SDAX effective 2026-12-21. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://live.deutsche-boerse.com/nachrichten/auswahlindizes-befesa-steigt-in-den-mdax-auf",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Canonical research snapshot regenerated with --archive at 2026-12-20T21:35:47Z contains 0 rows, so no 20-day high, retest level, moving-average distance or stop basis exists for any candidate.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "eToro tradeability could not be verified for any candidate: www.etoro.com was refused by the session egress proxy with HTTP 403. ETORO_TRADEABILITY.md treats unverifiable broker availability as a hard rejection.",
+          "source_type": "other",
+          "location": "www.etoro.com (refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "No dated structured market data (price, market cap, 20-day average dollar volume) could be obtained: stockanalysis.com, finance.yahoo.com, query1.finance.yahoo.com, stooq.com and data.alpaca.markets were all refused by the session egress proxy with HTTP 403.",
+          "source_type": "other",
+          "location": "stockanalysis.com / finance.yahoo.com / stooq.com / data.alpaca.markets (all refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        }
+      ]
+    },
+    {
+      "ticker": "ADN1.DE",
+      "company": "adesso SE",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "December index-review change is reported effective 2026-12-21, one trading session away, but no index notice could be opened (stoxx.com and live.deutsche-boerse.com both refused, HTTP 403), so date_status is secondary_only and the Actionable/Early Watch gate is closed. Independently: eToro availability unverifiable, no dated market cap or ADV obtainable, and the empty snapshot leaves no structure for any setup. The change has also been public since 2026-12-03, so the dated index flow is not an unpriced edge. Additionally likely below the USD5M-equivalent non-US daily value floor; a liquidity floor that cannot be checked is a rejection, not a Conditional Watchlist entry.",
+      "red_team_argument": "Smallest and least liquid of the four index names, with spread and slippage risk that could not be measured. Pre-mortem: a thin book turns a modest adverse move into an unexitable one over the holiday week.",
+      "evidence": [
+        {
+          "claim": "STOXX December review of the DAX blue-chip indices, announced 2026-12-03, is reported to take effect 2026-12-21: Befesa added to MDAX, SUSS MicroTec deleted; Gerresheimer and adesso added to SDAX. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://stoxx.com/stoxx-announces-scheduled-adjustments-to-dax-blue-chip-indices-dec-3-2026/",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Deutsche Boerse newsroom is reported to confirm Befesa's MDAX promotion and SUSS MicroTec's move to the SDAX effective 2026-12-21. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://live.deutsche-boerse.com/nachrichten/auswahlindizes-befesa-steigt-in-den-mdax-auf",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Canonical research snapshot regenerated with --archive at 2026-12-20T21:35:47Z contains 0 rows, so no 20-day high, retest level, moving-average distance or stop basis exists for any candidate.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "eToro tradeability could not be verified for any candidate: www.etoro.com was refused by the session egress proxy with HTTP 403. ETORO_TRADEABILITY.md treats unverifiable broker availability as a hard rejection.",
+          "source_type": "other",
+          "location": "www.etoro.com (refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "No dated structured market data (price, market cap, 20-day average dollar volume) could be obtained: stockanalysis.com, finance.yahoo.com, query1.finance.yahoo.com, stooq.com and data.alpaca.markets were all refused by the session egress proxy with HTTP 403.",
+          "source_type": "other",
+          "location": "stockanalysis.com / finance.yahoo.com / stooq.com / data.alpaca.markets (all refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        }
+      ]
+    },
+    {
+      "ticker": "STM.DE",
+      "company": "Stabilus SE",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Secondary reporting places a Q1 FY2027 quarterly statement on 2027-01-25 (36 days, the Early Watch band), but the issuer financial calendar is unreachable, so date_status is secondary_only and Early Watch is closed. Separately, a secondary EUR13.52 share price suggests a market cap well below the USD500M core-universe floor, which would reject it on the universe gate even with a verified date; that cap figure is itself unverified and must be checked rather than assumed next run.",
+      "red_team_argument": "A quarterly statement 36 days out is monitoring at best, and the probable sub-floor market cap means the name may not belong in the universe at all. Pre-mortem: research effort spent on a name the universe gate excludes.",
+      "evidence": [
+        {
+          "claim": "Stabilus is reported to have confirmed preliminary FY2026 figures on 2026-12-07 and to list a Q1 2027 quarterly statement for 2027-01-25; secondary share price EUR13.52. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.ad-hoc-news.de/boerse/news/vorboerse/stabilus-aktie-bei-13-52-euro-0-88-prozent-tiefer/70664810",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Canonical research snapshot regenerated with --archive at 2026-12-20T21:35:47Z contains 0 rows, so no 20-day high, retest level, moving-average distance or stop basis exists for any candidate.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "eToro tradeability could not be verified for any candidate: www.etoro.com was refused by the session egress proxy with HTTP 403. ETORO_TRADEABILITY.md treats unverifiable broker availability as a hard rejection.",
+          "source_type": "other",
+          "location": "www.etoro.com (refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "No dated structured market data (price, market cap, 20-day average dollar volume) could be obtained: stockanalysis.com, finance.yahoo.com, query1.finance.yahoo.com, stooq.com and data.alpaca.markets were all refused by the session egress proxy with HTTP 403.",
+          "source_type": "other",
+          "location": "stockanalysis.com / finance.yahoo.com / stooq.com / data.alpaca.markets (all refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        }
+      ]
+    },
+    {
+      "ticker": "IBRX",
+      "company": "ImmunityBio, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Multiple sources including the issuer newsroom report FDA acceptance of the supplemental BLA for ANKTIVA plus BCG in BCG-unresponsive NMIBC with papillary disease and a PDUFA target action date of 2027-01-06 (17 days, inside the Actionable window), but ir.immunitybio.com was refused at the proxy with HTTP 403, so the date is secondary_only and cannot support an Actionable classification. No dated price, market cap or ADV obtainable; eToro availability unverified; empty snapshot leaves no structure for a setup.",
+      "red_team_argument": "Even with the date verified this is a binary regulatory decision: RISK_RULES.md caps a hold-through at EUR75 with an explicit exit_before_catalyst=no, and the journal shows pre-PDUFA anticipation losing twice on VERA. The FDA previously refused to file this same application, a materially different risk profile from a clean first-cycle review. Pre-mortem: a pre-decision run-up is chased on an unverified date and a CRL gaps straight through any stop.",
+      "evidence": [
+        {
+          "claim": "Issuer newsroom is reported to announce FDA acceptance of the sBLA for ANKTIVA plus BCG with a PDUFA target action date of 2027-01-06, after an earlier refuse-to-file on the same application. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://immunitybio.com/immunitybio-announces-fda-acceptance-of-supplemental-bla-for-anktiva-plus-bcg-in-bcg-unresponsive-non-muscle-invasive-bladder-cancer-with-papillary-disease-pdufa-date-set-for-january-6-2027/",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Apparently verbatim reprint of the same ImmunityBio press release, corroborating the 2027-01-06 PDUFA date. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.biospace.com/press-releases/immunitybio-announces-fda-acceptance-of-supplemental-bla-for-anktiva-plus-bcg-in-bcg-unresponsive-non-muscle-invasive-bladder-cancer-with-papillary-disease-pdufa-date-set-for-january-6-2027",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Journal precedent for pre-PDUFA anticipation: VERA entered twice around the same atacicept decision (2026-0005 and 2026-0018) and stopped out both times at -1.10R and -1.00R; CELC (2026-0004) worked only because it was exited eight days before its PDUFA.",
+          "source_type": "repository",
+          "location": "trades.csv",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Canonical research snapshot regenerated with --archive at 2026-12-20T21:35:47Z contains 0 rows, so no 20-day high, retest level, moving-average distance or stop basis exists for any candidate.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "eToro tradeability could not be verified for any candidate: www.etoro.com was refused by the session egress proxy with HTTP 403. ETORO_TRADEABILITY.md treats unverifiable broker availability as a hard rejection.",
+          "source_type": "other",
+          "location": "www.etoro.com (refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "No dated structured market data (price, market cap, 20-day average dollar volume) could be obtained: stockanalysis.com, finance.yahoo.com, query1.finance.yahoo.com, stooq.com and data.alpaca.markets were all refused by the session egress proxy with HTTP 403.",
+          "source_type": "other",
+          "location": "stockanalysis.com / finance.yahoo.com / stooq.com / data.alpaca.markets (all refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        }
+      ]
+    },
+    {
+      "ticker": "PAYX",
+      "company": "Paychex, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Rejected on the universe gate before verification matters: Paychex is a mega-cap far above the USD50bn bucket-3 exclusion in ETORO_TRADEABILITY.md. Reported fiscal Q2 results on 2026-12-22 are also secondary_only.",
+      "red_team_argument": "A mega-cap payroll processor two days before Christmas is neither in the universe nor a swing-trade edge. Pre-mortem: an exception is granted to a name that never qualified.",
+      "evidence": [
+        {
+          "claim": "Secondary earnings calendars report Paychex fiscal Q2 results on 2026-12-22, before the open. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.marketbeat.com/earnings/next-week/",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Canonical research snapshot regenerated with --archive at 2026-12-20T21:35:47Z contains 0 rows, so no 20-day high, retest level, moving-average distance or stop basis exists for any candidate.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "eToro tradeability could not be verified for any candidate: www.etoro.com was refused by the session egress proxy with HTTP 403. ETORO_TRADEABILITY.md treats unverifiable broker availability as a hard rejection.",
+          "source_type": "other",
+          "location": "www.etoro.com (refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "No dated structured market data (price, market cap, 20-day average dollar volume) could be obtained: stockanalysis.com, finance.yahoo.com, query1.finance.yahoo.com, stooq.com and data.alpaca.markets were all refused by the session egress proxy with HTTP 403.",
+          "source_type": "other",
+          "location": "stockanalysis.com / finance.yahoo.com / stooq.com / data.alpaca.markets (all refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        }
+      ]
+    },
+    {
+      "ticker": "KBH",
+      "company": "KB Home",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Secondary calendars disagree on the Q4 date - 2026-12-22, 2026-12-17 and 2026-12-11 depending on the source, with one aggregator stating no date has been announced. verification.md requires confirming the event has not already occurred, and that check cannot be run without the issuer page (refused at the proxy). date_status unverified.",
+      "red_team_argument": "Three mutually inconsistent dates for one print is the clearest possible signal that third-party calendars are leads and not evidence; the event may already have happened. Pre-mortem: a position is planned around an earnings date that passed over a week ago.",
+      "evidence": [
+        {
+          "claim": "Secondary calendars report KB Home Q4 on 2026-12-22 after the close, while others give 2026-12-17 or 2026-12-11, and one states the date is not yet announced. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://therighttrader.com/earnings-calendar/kbh",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Second aggregator projects a 2026-12-17 KB Home report with data as of 2026-10-06. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://unusualwhales.com/stock/KBH/earnings",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Canonical research snapshot regenerated with --archive at 2026-12-20T21:35:47Z contains 0 rows, so no 20-day high, retest level, moving-average distance or stop basis exists for any candidate.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "eToro tradeability could not be verified for any candidate: www.etoro.com was refused by the session egress proxy with HTTP 403. ETORO_TRADEABILITY.md treats unverifiable broker availability as a hard rejection.",
+          "source_type": "other",
+          "location": "www.etoro.com (refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "No dated structured market data (price, market cap, 20-day average dollar volume) could be obtained: stockanalysis.com, finance.yahoo.com, query1.finance.yahoo.com, stooq.com and data.alpaca.markets were all refused by the session egress proxy with HTTP 403.",
+          "source_type": "other",
+          "location": "stockanalysis.com / finance.yahoo.com / stooq.com / data.alpaca.markets (all refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        }
+      ]
+    },
+    {
+      "ticker": "EPAC",
+      "company": "Enerpac Tool Group Corp.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Fiscal Q1 results reported for 2026-12-22 by a single secondary calendar with no corroboration and no openable issuer source; date_status secondary_only. Core-universe market cap and liquidity are plausible but unverified.",
+      "red_team_argument": "A single uncorroborated calendar row two days before the holiday, with no price structure and no way to size risk. Pre-mortem: the date is wrong and the trade is an unplanned earnings gamble.",
+      "evidence": [
+        {
+          "claim": "One secondary earnings calendar lists Enerpac Tool Group on 2026-12-22. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.marketbeat.com/earnings/next-week/",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Canonical research snapshot regenerated with --archive at 2026-12-20T21:35:47Z contains 0 rows, so no 20-day high, retest level, moving-average distance or stop basis exists for any candidate.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "eToro tradeability could not be verified for any candidate: www.etoro.com was refused by the session egress proxy with HTTP 403. ETORO_TRADEABILITY.md treats unverifiable broker availability as a hard rejection.",
+          "source_type": "other",
+          "location": "www.etoro.com (refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "No dated structured market data (price, market cap, 20-day average dollar volume) could be obtained: stockanalysis.com, finance.yahoo.com, query1.finance.yahoo.com, stooq.com and data.alpaca.markets were all refused by the session egress proxy with HTTP 403.",
+          "source_type": "other",
+          "location": "stockanalysis.com / finance.yahoo.com / stooq.com / data.alpaca.markets (all refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        }
+      ]
+    },
+    {
+      "ticker": "CALM",
+      "company": "Cal-Maine Foods, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Fiscal Q2 results reported for 2027-01-06 (17 days) by one secondary calendar that labels its entries estimates; a targeted follow-up search returned no confirmation. date_status secondary_only.",
+      "red_team_argument": "An estimated date inside the Actionable window is still an estimate, and an egg producer's print is a commodity-price coin flip without a verified expectations picture. Pre-mortem: anticipating a date that moves.",
+      "evidence": [
+        {
+          "claim": "Secondary calendar lists Cal-Maine Foods results on 2027-01-06 at about 06:00 ET, among entries it marks as projections. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.earningstoday.com/earnings-calendar/daily/2027-01-04",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Canonical research snapshot regenerated with --archive at 2026-12-20T21:35:47Z contains 0 rows, so no 20-day high, retest level, moving-average distance or stop basis exists for any candidate.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "eToro tradeability could not be verified for any candidate: www.etoro.com was refused by the session egress proxy with HTTP 403. ETORO_TRADEABILITY.md treats unverifiable broker availability as a hard rejection.",
+          "source_type": "other",
+          "location": "www.etoro.com (refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "No dated structured market data (price, market cap, 20-day average dollar volume) could be obtained: stockanalysis.com, finance.yahoo.com, query1.finance.yahoo.com, stooq.com and data.alpaca.markets were all refused by the session egress proxy with HTTP 403.",
+          "source_type": "other",
+          "location": "stockanalysis.com / finance.yahoo.com / stooq.com / data.alpaca.markets (all refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        }
+      ]
+    },
+    {
+      "ticker": "CMC",
+      "company": "Commercial Metals Company",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "Fiscal Q1 results reported for 2027-01-07 (18 days) by one secondary calendar, with no confirmation on follow-up and no openable issuer source; date_status secondary_only.",
+      "red_team_argument": "One unconfirmed calendar row, no expectations evidence and no structure; steel demand commentary is also macro-driven rather than company-specific. Pre-mortem: a cyclical print is treated as a catalyst edge.",
+      "evidence": [
+        {
+          "claim": "Secondary calendar lists a Commercial Metals fiscal Q1 2027 earnings call on 2027-01-07 at 11:00 ET. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://www.earningstoday.com/earnings-calendar/daily/2027-01-04",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Canonical research snapshot regenerated with --archive at 2026-12-20T21:35:47Z contains 0 rows, so no 20-day high, retest level, moving-average distance or stop basis exists for any candidate.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "eToro tradeability could not be verified for any candidate: www.etoro.com was refused by the session egress proxy with HTTP 403. ETORO_TRADEABILITY.md treats unverifiable broker availability as a hard rejection.",
+          "source_type": "other",
+          "location": "www.etoro.com (refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "No dated structured market data (price, market cap, 20-day average dollar volume) could be obtained: stockanalysis.com, finance.yahoo.com, query1.finance.yahoo.com, stooq.com and data.alpaca.markets were all refused by the session egress proxy with HTTP 403.",
+          "source_type": "other",
+          "location": "stockanalysis.com / finance.yahoo.com / stooq.com / data.alpaca.markets (all refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        }
+      ]
+    },
+    {
+      "ticker": "DYNE",
+      "company": "Dyne Therapeutics, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "red_team_verdict": "REJECT",
+      "rejection_reason": "A single third-party catalyst calendar listed a DYNE-251 PDUFA on 2027-01-21 (32 days). A targeted follow-up search found no corroborating source at all - not the issuer, not news, not a second calendar. date_status unverified, which is a Reject.",
+      "red_team_argument": "The weakest lead in the pool: one uncorroborated row for a binary accelerated-approval decision in a programme class with a poor regulatory record. Pre-mortem: an entirely fictional or superseded date drives a binary-event position.",
+      "evidence": [
+        {
+          "claim": "One third-party PDUFA calendar lists DYNE-251 (Duchenne, exon 51 skipping) with a 2027-01-21 action date; a targeted follow-up search returned no corroboration from any source. Blocked at the session egress proxy with HTTP 403; surfaced as a search-result summary only and therefore a lead, never a verified date.",
+          "source_type": "reputable_secondary",
+          "location": "https://catalystalert.io/fda-decision",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "Canonical research snapshot regenerated with --archive at 2026-12-20T21:35:47Z contains 0 rows, so no 20-day high, retest level, moving-average distance or stop basis exists for any candidate.",
+          "source_type": "repository",
+          "location": "data/research_snapshot.csv (sha256 564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "eToro tradeability could not be verified for any candidate: www.etoro.com was refused by the session egress proxy with HTTP 403. ETORO_TRADEABILITY.md treats unverifiable broker availability as a hard rejection.",
+          "source_type": "other",
+          "location": "www.etoro.com (refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        },
+        {
+          "claim": "No dated structured market data (price, market cap, 20-day average dollar volume) could be obtained: stockanalysis.com, finance.yahoo.com, query1.finance.yahoo.com, stooq.com and data.alpaca.markets were all refused by the session egress proxy with HTTP 403.",
+          "source_type": "other",
+          "location": "stockanalysis.com / finance.yahoo.com / stooq.com / data.alpaca.markets (all refused, HTTP 403 at proxy)",
+          "accessed_at": "2026-12-20T21:40:43Z"
+        }
+      ]
+    }
+  ]
+}
