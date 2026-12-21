@@ -29,14 +29,7 @@ def fmt(value: str) -> str:
     return value.strip() or "—"
 
 
-def main() -> int:
-    errors = [issue for issue in run_validation() if issue.level == "error"]
-    if errors:
-        for issue in errors:
-            print(f"ERROR: {issue.path}: {issue.message}")
-        return 1
-
-    rows = load_rows(REGISTRY_PATH)
+def render_rows(rows: list[dict[str, str]]) -> str:
     active = [row for row in rows if row.get("status") not in TERMINAL]
     inactive = [row for row in rows if row.get("status") in TERMINAL]
     counts = Counter(row.get("action_for_week", "?") for row in active)
@@ -87,13 +80,25 @@ def main() -> int:
     else:
         lines.append("None recorded yet.")
 
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    temporary = OUTPUT.with_name(f".{OUTPUT.name}.tmp")
-    temporary.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    temporary.replace(OUTPUT)
+    return "\n".join(lines) + "\n"
+
+
+def main() -> int:
+    errors = [issue for issue in run_validation() if issue.level == "error"]
+    if errors:
+        for issue in errors:
+            print(f"ERROR: {issue.path}: {issue.message}")
+        return 1
+    from trading_journal.storage import Store
+    with Store(REPO_ROOT) as store:
+        content = render_rows(load_rows(REGISTRY_PATH)).encode("utf-8")
+        store.commit({"research/recommendation-book.md": content})
     print(f"Wrote {OUTPUT.relative_to(REPO_ROOT)}")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from pathlib import Path as _JournalPath
+    from trading_journal.storage import Store
+    with Store(_JournalPath(__file__).resolve().parents[1]):
+        raise SystemExit(main())

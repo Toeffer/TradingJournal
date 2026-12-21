@@ -52,3 +52,10 @@ imports/private/
 broker_exports/
 account_exports/
 screenshots/private/
+
+.venv/
+.tj/
+.pytest-local/
+.pytest-verified/
+.pytest-publish/
+.pytest-edges/

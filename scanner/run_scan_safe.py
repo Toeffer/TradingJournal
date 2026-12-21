@@ -15,10 +15,11 @@ SCANNER_DIR = Path(__file__).resolve().parent
 
 
 def main() -> int:
-    subprocess.run(
-        [sys.executable, str(SCANNER_DIR / "expire_finviz_seeds.py")],
-        check=True,
-    )
+    if "--legacy" in sys.argv:
+        subprocess.run(
+            [sys.executable, str(SCANNER_DIR / "expire_finviz_seeds.py")],
+            check=True,
+        )
 
     # Import only after expiry so run_scan reads the cleaned active watchlist.
     sys.path.insert(0, str(SCANNER_DIR))

@@ -289,4 +289,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from pathlib import Path as _JournalPath
+    from trading_journal.storage import Store
+    with Store(_JournalPath(__file__).resolve().parents[1]):
+        raise SystemExit(main())

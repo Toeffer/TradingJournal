@@ -1,0 +1,44 @@
+name: Publish immutable journal bundle
+
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: tj-publisher-${{ github.ref_name }}
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e . -c constraints.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          path: acquisition
+      - name: Publish from latest branch with bounded retries
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+          REPOSITORY: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          python -m trading_journal.publication acquisition/bundle.json --repository "https://github.com/$REPOSITORY.git" --branch "$TARGET_BRANCH"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: publication-failure-${{ github.run_id }}-${{ inputs.artifact }}
+          path: acquisition
