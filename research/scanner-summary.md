@@ -1,6 +1,6 @@
 # Scanner Signal Summary
 
-Auto-generated from `data/scanner_signals.csv` on 2026-12-18 23:40 UTC. Do not edit by hand.
+Auto-generated from `data/scanner_signals.csv` on 2026-12-21 23:06 UTC. Do not edit by hand.
 
 Not financial advice and not a trade signal. Signal prices are intraday snapshots.
 The 1/3/5/10-day columns are the primary scanner evaluation. The 21-day column is
@@ -11,7 +11,7 @@ provider-mixed samples are descriptive—not evidence of an edge.
 
 - Signals recorded: 48
 - With 1-day outcome: 48
-- With 10-day outcome: 47
+- With 10-day outcome: 48
 - With 21-day context outcome: 46
 
 ## Outcomes by score bucket
@@ -26,7 +26,7 @@ provider-mixed samples are descriptive—not evidence of an edge.
 | 60-69 | 30 | 1d | primary | 30 | +0.12% | +0.09% | 50% | +9.96% | -13.15% |
 |  |  | 3d | primary | 30 | -1.15% | -0.28% | 47% | +10.08% | -11.18% |
 |  |  | 5d | primary | 30 | -2.14% | -1.58% | 37% | +11.41% | -19.94% |
-|  |  | 10d | primary | 29 | -4.01% | -4.40% | 34% | +20.29% | -23.49% |
+|  |  | 10d | primary | 30 | -3.65% | -3.75% | 37% | +20.29% | -23.49% |
 |  |  | 21d | context | 28 | -5.99% | -7.19% | 29% | +45.47% | -53.37% |
 | 70-79 | 8 | 1d | primary | 8 | +1.32% | -0.32% | 50% | +14.72% | -3.97% |
 |  |  | 3d | primary | 8 | -2.10% | -1.87% | 38% | +5.92% | -9.11% |
@@ -46,7 +46,7 @@ provider-mixed samples are descriptive—not evidence of an edge.
 | alpaca | 29 | 1d | primary | 29 | +1.00% | -0.02% | 48% | +14.72% | -10.86% |
 |  |  | 3d | primary | 29 | -0.92% | +0.06% | 52% | +10.08% | -11.18% |
 |  |  | 5d | primary | 29 | -3.07% | -2.53% | 28% | +11.41% | -19.94% |
-|  |  | 10d | primary | 28 | -4.65% | -5.38% | 32% | +20.29% | -23.49% |
+|  |  | 10d | primary | 29 | -4.26% | -5.25% | 34% | +20.29% | -23.49% |
 |  |  | 21d | context | 27 | -8.07% | -10.76% | 30% | +45.47% | -53.37% |
 | alpaca+finviz_manual | 7 | 1d | primary | 7 | -2.14% | +0.31% | 57% | +3.38% | -13.15% |
 |  |  | 3d | primary | 7 | -5.38% | -2.71% | 14% | +0.33% | -17.37% |
@@ -71,14 +71,14 @@ provider-mixed samples are descriptive—not evidence of an edge.
 | US | 36 | 1d | primary | 36 | +0.39% | +0.09% | 50% | +14.72% | -13.15% |
 |  |  | 3d | primary | 36 | -1.78% | -0.95% | 44% | +10.08% | -17.37% |
 |  |  | 5d | primary | 36 | -3.49% | -3.88% | 25% | +11.41% | -19.94% |
-|  |  | 10d | primary | 35 | -4.71% | -5.50% | 34% | +20.29% | -23.49% |
+|  |  | 10d | primary | 36 | -4.40% | -5.38% | 36% | +20.29% | -23.49% |
 |  |  | 21d | context | 34 | -8.20% | -11.09% | 26% | +45.47% | -53.37% |
 
 ## Runner board
 
 | Date | Ticker | Market | Score | Signal price | Day move | 1d | 5d | 10d | 21d context |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-05 | S | US | 60 | 31.9000 | +20.11% | +5.58% | -4.92% | — | — |
+| 2026-12-05 | S | US | 60 | 31.9000 | +20.11% | +5.58% | -4.92% | +6.74% | — |
 | 2026-12-02 | SMMT | US | 60 | 25.9000 | +10.40% | +9.02% | -0.79% | -12.70% | — |
 | 2026-11-06 | GRAB | US | 66 | 3.4700 | +3.58% | -0.86% | -6.48% | -20.75% | -19.88% |
 | 2026-11-05 | ARRY | US | 60 | 5.3200 | +14.16% | +9.96% | -9.96% | -21.24% | -19.45% |
