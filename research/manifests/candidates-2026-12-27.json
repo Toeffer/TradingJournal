@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-27",
+  "generated_at": "2026-12-27T21:42:00Z",
+  "model": "Claude Opus 5 (claude-opus-5), scheduled weekly research run",
+  "research_mode": "continuity-first, catalyst-first discovery, separate skeptical red-team pass; degraded-connectivity run",
+  "repository_commit": "8d8b5f5aa03ba6b95d7742f7d90df1073da60ac7",
+  "method": "catalyst-first",
+  "enabled_sources": [
+    "data/research_snapshot.csv (0 rows)",
+    "data/recommendations.csv",
+    "data/recommendation_reviews.csv",
+    "research/recommendation-book.md",
+    "trades.csv",
+    "data/proposals.csv",
+    "research/candidates-2026-11-22.md and prior committed reports",
+    "research/scans/scan-2026-12-22..26 (US) and scan-eu-2026-12-22 (EU)",
+    "web search (summaries only; no page could be opened)"
+  ],
+  "input_snapshot": "data/research_snapshot.csv",
+  "input_snapshot_sha256": "564467de230c68e0f3429fa65168d4b551a892a28f1b2f963063c07841a81334",
+  "source_counts": {
+    "opened": 0,
+    "primary": 0
+  },
+  "candidates": [
+    {
+      "ticker": "APOG",
+      "company": "Apogee Enterprises, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "rejection_reason": "Verification gate not satisfiable this run. The fiscal 2027 Q3 release date of January 6, 2027 (10 days) reaches this run only through search-engine summaries of Business Wire reposts; the issuer release and the apog.com events page could not be opened, so date_status is secondary_only, not verified. No dated structured market-data row exists: the canonical snapshot has 0 rows and every market-data host this session tried was refused by the network policy, leaving only an indicative and internally inconsistent price near USD 42.45-42.55 for December 18. eToro tradeability for the Germany/EU account could not be verified, which is an independent hard rejection under ETORO_TRADEABILITY.md. No price structure, so no entry, stop, target or >=1.5R could be constructed.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "Apogee announced on December 16, 2026 that it will release fiscal 2027 third-quarter results before the market opens on Wednesday, January 6, 2027, with a call at 8:00 a.m. CT.",
+          "source_type": "reputable_secondary",
+          "location": "Web search summary of Business Wire release 20261216643060 as reposted by Morningstar and Finviz; the release itself could not be opened from this session.",
+          "published_at": "2026-12-16",
+          "accessed_at": "2026-12-27T21:30:00Z"
+        },
+        {
+          "claim": "Indicative last close near USD 42.45-42.55 on December 18, 2026; no dated structured source could be reached to confirm it, and no 20-day average dollar volume is available.",
+          "source_type": "other",
+          "location": "Web search summary citing Public.com and Streetalpha quote pages; treated as indicative only, not as structured market data.",
+          "published_at": null,
+          "accessed_at": "2026-12-27T21:36:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "AZZ",
+      "company": "AZZ Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "rejection_reason": "Same verification gate. The schedule notice dated December 15, 2026 places the fiscal 2027 Q3 release after the close on January 6, 2027 with the call at 11:00 a.m. ET on January 7 (10-11 days), but it reaches this run only as a search summary of a PR Newswire repost; investor.azz.com could not be opened, so date_status is secondary_only. Price evidence is indicative and contradictory across sources (roughly USD 120.66 to 126.78 cited for the same period) and no 20-day average dollar volume is available. eToro availability unverified. No structure, so no defensible trigger, stop, target or >=1.5R.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "AZZ will issue fiscal 2027 third-quarter results after the market closes on Wednesday, January 6, 2027 and host a call at 11:00 a.m. ET on Thursday, January 7, 2027; notice issued December 15, 2026.",
+          "source_type": "reputable_secondary",
+          "location": "Web search summary of the PR Newswire schedule notice as reposted by Finviz and MiningStockEducation; the issuer page could not be opened from this session.",
+          "published_at": "2026-12-15",
+          "accessed_at": "2026-12-27T21:30:00Z"
+        },
+        {
+          "claim": "Indicative quotes around USD 126.09 intraday and USD 126.78 prior close on December 24, 2026, with another source citing USD 120.66; mutually inconsistent and undated as a close.",
+          "source_type": "other",
+          "location": "Web search summary citing Finzer and Tiblio quote pages; indicative only, not structured market data.",
+          "published_at": null,
+          "accessed_at": "2026-12-27T21:36:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "AIR",
+      "company": "AAR Corp.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "rejection_reason": "Date is actively disputed between aggregators (January 5 versus January 6, 2027) and no issuer source could be opened to settle it, so date_status is secondary_only at best. MarketBeat explicitly labels its January 5 date as estimated from past schedules. No dated structured market data of any kind was obtainable. eToro availability unverified. Nothing here supports a setup.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "Most sources place AAR's fiscal 2027 second-quarter release on January 6, 2027 with a 5:00 p.m. ET call, while MarketBeat and Tradestie list January 5 and MarketBeat marks its date as estimated.",
+          "source_type": "reputable_secondary",
+          "location": "Web search summary of Yahoo Finance, 6ix event listing, MarketBeat and Tradestie; no issuer page could be opened from this session.",
+          "published_at": null,
+          "accessed_at": "2026-12-27T21:33:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "CALM",
+      "company": "Cal-Maine Foods, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "rejection_reason": "Same verification gate: the GlobeNewswire schedule release of December 4, 2026 (results January 6, 2027 at 6:00 a.m. ET, call 9:00 a.m. ET, 10 days) reaches this run only as a search summary, so date_status is secondary_only. No dated structured market-data row. eToro availability unverified. Separately, holding an egg producer through a quarterly print is a binary event that RISK_RULES.md caps at EUR 75 and requires an explicit exit_before_catalyst=no, and no pre-event structure was available to build a pre-catalyst setup from.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "Cal-Maine will release second-quarter fiscal 2027 results on January 6, 2027 at 6:00 a.m. ET with a conference call at 9:00 a.m. ET; schedule release dated December 4, 2026.",
+          "source_type": "reputable_secondary",
+          "location": "Web search summary of GlobeNewswire release 3415864 as reposted by Yahoo Finance and Quiver Quant; the release could not be opened from this session.",
+          "published_at": "2026-12-04",
+          "accessed_at": "2026-12-27T21:34:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "PSMT",
+      "company": "PriceSmart, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "rejection_reason": "Same verification gate: the December 1, 2026 schedule release (fiscal 2027 Q1 results after the close on January 6, 2027, call noon ET January 7) reaches this run only as a search summary, so date_status is secondary_only. A competing TipRanks listing shows January 13 for the Swiss line PS8, which is exactly the kind of third-party disagreement the method requires a primary source to settle. No dated structured market data. eToro availability unverified.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "PriceSmart will release fiscal 2027 first-quarter results after the US close on January 6, 2027 and discuss them on a January 7 call at noon ET; schedule release dated December 1, 2026.",
+          "source_type": "reputable_secondary",
+          "location": "Web search summary of the PriceSmart schedule release as reposted by Stockhouse, 6ix, StockTitan and FinScans; the issuer release could not be opened from this session.",
+          "published_at": "2026-12-01",
+          "accessed_at": "2026-12-27T21:34:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "MSM",
+      "company": "MSC Industrial Direct Co., Inc.",
+      "classification": "REJECT",
+      "source_tag": "prior_report",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "rejection_reason": "Date is unverified, not merely secondary: the only source found is a TipRanks page that calls January 13, 2027 confirmed in one place and estimated from past reporting schedules in another, and no issuer release could be opened. No dated structured market data. eToro availability unverified. MSM is also the ticker of closed trade 2026-0013, a breakout bought into fiscal Q3 earnings that lost -0.31R; re-entering the same pre-earnings pattern on a weaker evidence base than last time would be the sunk-research failure red_team.md warns about.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "TipRanks lists MSC Industrial fiscal 2027 Q1 results for January 13, 2027 before the open, labelling the date both confirmed and estimated from past reporting schedules.",
+          "source_type": "reputable_secondary",
+          "location": "Web search summary of tipranks.com/stocks/msm/earnings; no issuer page could be opened from this session.",
+          "published_at": null,
+          "accessed_at": "2026-12-27T21:33:00Z"
+        },
+        {
+          "claim": "Closed trade 2026-0013 bought MSM at 118.95 on 2026-06-29 as a breakout into fiscal Q3 earnings and exited 2026-07-01 at 117.08 for -2.36 EUR / -0.31R.",
+          "source_type": "repository",
+          "location": "trades.csv row 2026-0013",
+          "published_at": null,
+          "accessed_at": "2026-12-27T21:36:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "DYN",
+      "company": "Dyne Therapeutics, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "rejection_reason": "Best research object of the run, but it fails every gate this week. The January 21, 2027 PDUFA date for z-rostudirsen in exon 51 DMD is 25 days away, which is the Early Watch band, and only a verified date may enter Early Watch; the Dyne BLA-acceptance release of July 20, 2026 reaches this run only through search summaries of Barchart, Finviz and BioSpace reposts, so date_status is secondary_only. No dated structured market data, no eToro verification. It is also a binary FDA decision: RISK_RULES.md caps a hold-through at EUR 75 with an explicit exit_before_catalyst=no, and no stop protects an overnight approval or CRL gap. Carry it as the first name to re-verify once a primary source can be opened; do not open a position on this week's evidence.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "FDA accepted Dyne's BLA for z-rostudirsen (DYNE-251) in exon 51 Duchenne muscular dystrophy with Priority Review and a PDUFA target action date of January 21, 2027; no advisory committee is planned and no decision had been announced as of this run.",
+          "source_type": "reputable_secondary",
+          "location": "Web search summary of Dyne's July 20, 2026 announcement as reposted by Barchart, Finviz, BioSpace, NeurologyLive and RTTNews; investors.dyne-tx.com could not be opened from this session.",
+          "published_at": "2026-07-20",
+          "accessed_at": "2026-12-27T21:31:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "PRAX",
+      "company": "Praxis Precision Medicines, Inc.",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "rejection_reason": "The January 29, 2027 PDUFA date for ulixacaltamide in essential tremor is 33 days away, inside the discovery horizon but outside the actionable window, and the date reaches this run only through search summaries, so it cannot enter Early Watch either. No dated structured market data, no eToro verification. Event risk is materially worse than the headline: the same company received an FDA refusal on relutrigine in December 2026, which is direct evidence that this agency review can go against the sponsor, and a binary decision cannot be stop-protected.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "FDA accepted the ulixacaltamide NDA with a PDUFA target action date of January 29, 2027 and no advisory committee expected; in December 2026 Praxis said postmarketing negotiations were complete and the date still held, days after the FDA declined to approve relutrigine.",
+          "source_type": "reputable_secondary",
+          "location": "Web search summary of Praxis's April 2026 acceptance release as reposted by Finviz, BioSpace and RTTNews, plus a December 2026 Stocktwits report; ir.praxismedicines.com could not be opened from this session.",
+          "published_at": "2026-04",
+          "accessed_at": "2026-12-27T21:40:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "SZU.DE",
+      "company": "Suedzucker AG",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "rejection_reason": "Strongest European lead and still a reject. The issuer financial calendar reproduced in the half-year report schedules the Q1-Q3 2026/27 quarterly statement for January 14, 2027 (18 days), but the PDF could not be opened from this session and one December 2026 article gives January 13 instead, so date_status is secondary_only with an unresolved one-day conflict. No dated structured market data; indicative XETRA turnover for a name this size sits close to or below the EUR/USD 5m non-US liquidity floor in ETORO_TRADEABILITY.md, which would at best make it a Conditional Watchlist name requiring High risk rating and explicit approval. eToro availability unverified. The sugar-price cycle is weak and widely reported, so the quarterly statement is not an unpriced catalyst. No structure, no setup.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "Suedzucker's own financial calendar lists the Q1-Q3 2026/27 quarterly statement for January 14, 2027 and preliminary FY2026/27 figures for April 26, 2027; a December 2026 secondary article gives January 13, 2027 instead.",
+          "source_type": "reputable_secondary",
+          "location": "Web search summary of the financial calendar inside suedzuckergroup.com half-year/annual report PDFs plus an ad-hoc-news.de article; the PDFs could not be opened from this session.",
+          "published_at": null,
+          "accessed_at": "2026-12-27T21:37:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "AOF.DE",
+      "company": "ATOSS Software SE",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "rejection_reason": "Date unverified. A third-party calendar places preliminary FY2026 figures in January 2027 and one analysis page says late January, but no issuer date exists in anything reachable this run, and the prior-year January release found in search refers to FY2025, not FY2026. An undated month is a theme, not a dated event, which discovery.md rejects outright. Liquidity for ATOSS is also thin relative to the non-US floor, and eToro availability is unverified.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "A third-party calendar lists ATOSS Software preliminary 2026 figures for January 2027 and an analysis page expects publication towards the end of January; no issuer-confirmed date was found.",
+          "source_type": "reputable_secondary",
+          "location": "Web search summary of aktiencheck.de calendar extract and ATOSS coverage; the ATOSS financial-calendar page could not be opened from this session.",
+          "published_at": null,
+          "accessed_at": "2026-12-27T21:37:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "BOSS.DE",
+      "company": "HUGO BOSS AG",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "rejection_reason": "No dated event inside the 42-day discovery horizon. The published HUGO BOSS calendar found in search runs only to the Q3 2026 release on November 3, 2026 and carries no FY2026 date; the last full-year release was March 10, 2026, which points outside the horizon. The November 2, 2026 ad hoc notice cutting the FY2026 EBIT range to EUR 250-300m is a known, already-reported outlook change, not a forward catalyst, and trading a guidance cut after the fact is exactly the stale-event error red_team.md flags.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "HUGO BOSS's published calendar has no FY2026 results date and runs to the Q3 2026 release of November 3, 2026; FY2025 results were published March 10, 2026; on November 2, 2026 the company cut its FY2026 EBIT outlook to EUR 250-300m.",
+          "source_type": "reputable_secondary",
+          "location": "Web search summary of group.hugoboss.com financial-releases and events listings; the pages could not be opened from this session.",
+          "published_at": null,
+          "accessed_at": "2026-12-27T21:38:00Z"
+        }
+      ]
+    },
+    {
+      "ticker": "PUM.DE",
+      "company": "PUMA SE",
+      "classification": "REJECT",
+      "source_tag": "routine",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "rejection_reason": "No dated event inside the 42-day discovery horizon. The PUMA calendar reachable this run ends with the Q3 2026 quarterly statement of October 29, 2026 and publishes no FY2026 results date; the FY2025 release was February 26, 2026, implying a late-February 2027 analogue beyond the horizon. The 2026 transition-year reset is long-public and not an unpriced catalyst.",
+      "red_team_verdict": "REJECT",
+      "evidence": [
+        {
+          "claim": "PUMA's published calendar lists the Q3 2026 quarterly statement for October 29, 2026 and FY2025 results for February 26, 2026, with no FY2026 results date announced; PUMA has designated 2026 a transition year.",
+          "source_type": "reputable_secondary",
+          "location": "Web search summary of about.puma.com financial report and eqs-news release; the pages could not be opened from this session.",
+          "published_at": null,
+          "accessed_at": "2026-12-27T21:38:00Z"
+        }
+      ]
+    }
+  ]
+}
