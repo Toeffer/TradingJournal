@@ -21,6 +21,7 @@ permissions:
 
 jobs:
   stats:
+    if: vars.TJ_V2_PUBLISH != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -31,6 +32,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      - name: Install journal package
+        run: python -m pip install -e . -c constraints.txt
+
 
       - name: Validate source data
         run: python scripts/validate_data.py

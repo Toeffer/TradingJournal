@@ -8,6 +8,12 @@ expose process violations.**
 
 ## Sources of truth
 
+For version 2 operations, follow [CLI workflows and ownership](docs/WORKFLOWS.md).
+Use transactional `tj` commands for mutations and versioned outcomes for simulation;
+the CSV procedures below remain the historical compatibility contract.
+Research qualification uses frozen facts and the existing RESEARCH_BRIEF limits.
+See [rollout](docs/ROLLOUT.md) before enabling automated writers.
+
 - `trades.csv`: real trades only.
 - `data/proposals.csv`: fully specified ideas, traded or not.
 - `data/scanner_signals.csv`: scanner observations, never trades.

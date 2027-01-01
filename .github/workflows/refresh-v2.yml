@@ -1,0 +1,62 @@
+name: Refresh journal reports v2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - trades.csv
+      - data/proposals.csv
+      - data/recommendations.csv
+      - data/recommendation_reviews.csv
+      - config/risk.toml
+  schedule:
+    - cron: '0 5 * * 1'
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  request:
+    if: vars.TJ_V2_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.bundle.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: bundle
+        env:
+          TRIGGER_CRON: ${{ github.event.schedule }}
+          RUN_ID: reports-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          cron = os.environ.get('TRIGGER_CRON')
+          berlin = datetime.now(ZoneInfo('Europe/Berlin'))
+          expected = '0 5 * * 1' if berlin.utcoffset().total_seconds() == 7200 else '0 6 * * 1'
+          enabled = not cron or cron == expected
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('publish=' + str(enabled).lower() + '\n')
+          if enabled:
+              with open('bundle.json', 'w') as output:
+                  json.dump(dict(schema_version=2, run_id=os.environ['RUN_ID'], status='success', coverage=dict(requested=0, received=0), observations=[], inputs={}), output)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.publish == 'true'
+        with:
+          name: report-request
+          path: bundle.json
+  publish:
+    needs: request
+    if: needs.request.outputs.publish == 'true'
+    uses: ./.github/workflows/publish-v2.yml
+    permissions:
+      contents: write
+    with:
+      artifact: report-request

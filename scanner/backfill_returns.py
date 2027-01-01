@@ -73,7 +73,7 @@ def fetch_bars_for_ticker(ticker: str, start_date: str, config: dict[str, Any]) 
     return output
 
 
-def main() -> int:
+def legacy_main() -> int:
     if not SIGNALS_CSV.exists() or SIGNALS_CSV.stat().st_size == 0:
         print("No scanner_signals.csv to backfill.")
         return 0
@@ -159,5 +159,18 @@ def main() -> int:
     return 0
 
 
+def main() -> int:
+    """Compatibility entry point; original helper APIs remain version-one only."""
+    from trading_journal.refresh import refresh
+    from trading_journal.reports import report
+    result = refresh(REPO_ROOT)
+    report(REPO_ROOT)
+    print(f"Versioned outcomes: {len(result['results'])}; provider failures: {len(result['provider_failures'])}")
+    return 1 if result['provider_failures'] else 0
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from pathlib import Path as _JournalPath
+    from trading_journal.storage import Store
+    with Store(_JournalPath(__file__).resolve().parents[1]):
+        raise SystemExit(main())

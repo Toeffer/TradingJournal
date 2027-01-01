@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   build:
+    if: vars.TJ_V2_PUBLISH != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -29,8 +30,15 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install journal package
+        run: python -m pip install -e . -c constraints.txt
+
+
       - name: Build normalized snapshot
         run: python scripts/build_research_snapshot.py
+
+      - name: Validate source data
+        run: python scripts/validate_data.py
 
       - name: Commit snapshot
         run: |

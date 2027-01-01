@@ -252,7 +252,7 @@ def write_stats(rows: list[dict[str, str]]) -> None:
     atomic_write_text(STATS_MD, "\n".join(lines) + "\n")
 
 
-def main() -> int:
+def legacy_main() -> int:
     if not PROPOSALS_CSV.exists() or PROPOSALS_CSV.stat().st_size == 0:
         print("No proposals.csv found.")
         write_stats([])
@@ -293,5 +293,18 @@ def main() -> int:
     return 0
 
 
+def main() -> int:
+    """Compatibility entry point; original helper APIs remain version-one only."""
+    from trading_journal.refresh import refresh
+    from trading_journal.reports import report
+    result = refresh(REPO_ROOT)
+    report(REPO_ROOT)
+    print(f"Versioned outcomes: {len(result['results'])}; provider failures: {len(result['provider_failures'])}")
+    return 1 if result['provider_failures'] else 0
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from pathlib import Path as _JournalPath
+    from trading_journal.storage import Store
+    with Store(_JournalPath(__file__).resolve().parents[1]):
+        raise SystemExit(main())

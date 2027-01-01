@@ -48,7 +48,7 @@ OUTCOMES = {
     "", "open", "not_triggered", "triggered", "stopped", "target", "timeout",
     "cancelled", "invalidated", "expired", "trade_closed",
 }
-ARCHIVE_RE = re.compile(r"decisions-(\d{4}-\d{2}-\d{2})(?:-\d{4})?\.csv$")
+ARCHIVE_RE = re.compile(r"decisions-(\d{4}-\d{2}-\d{2})(?:-(?:\d{4}|[0-9a-f]{64}))?\.csv$")
 
 
 @dataclass(frozen=True)
@@ -369,4 +369,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from pathlib import Path as _JournalPath
+    from trading_journal.storage import Store
+    with Store(_JournalPath(__file__).resolve().parents[1]):
+        sys.exit(main())
